@@ -6,14 +6,14 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}#matrix{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}#matrix button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}#matrix .su{background:#e1eee9}#matrix .pair{background:#f5e5c2}#matrix [aria-pressed=true]{background:#10634f;color:white}#matrix button:hover{border-color:#e09923}#matrix span{display:block;font-size:.86em;opacity:.76}#matrix .cut span{color:#a33d16;font-weight:bold;opacity:1}#matrix .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
-@media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}#matrix{gap:2px}#matrix button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
+#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+@media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
 <div class=cap>All streets • Heads-up Hold’em</div><h1>Range & blockers</h1>
-<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button></div>
+<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button><button id=readBtn onclick="beginRead(3)">Read a range</button></div>
 <p id=intro></p>
-<div class=row id=streetBar></div><div class=grid id=labGrid><article><h2>Opponent’s range</h2>
+<div id=reading></div><div id=positions></div><div class=row id=streetBar></div><div class=grid id=labGrid><article><h2>Opponent’s range</h2>
 <div class=row id=presets></div>
 <div id=matrix></div>
 <p>Pairs on the diagonal · Suited above · Offsuit below. <span id=legend>Numbers show live combos. Gold or rust means at least one combo is blocked.</span></p>
@@ -252,15 +252,17 @@ function calculate(indices,done){
  })
  let pending=tasks.filter(t=>!cache.has(t.key))
  if(!pending.length)return done(tasks.map(t=>cache.get(t.key)))
+ runTasks(pending,data=>{
+ pending.forEach((t,i)=>cache.set(t.key,data[i]))
+ done(tasks.map(t=>cache.get(t.key)))
+ if(cache.size>300)cache.clear()
+ })
+}
+function runTasks(pending,done){
  const code='const ranks="AKQJT98765432",deck='+JSON.stringify(deck)+';'+strength.toString()+';'+evaluateRange.toString()+';onmessage=e=>postMessage(e.data.map(evaluateRange))'
  let url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
  worker=new Worker(url);URL.revokeObjectURL(url)
- worker.onmessage=e=>{
- pending.forEach((t,i)=>cache.set(t.key,e.data[i]))
- worker.terminate();worker=null
- done(tasks.map(t=>cache.get(t.key)))
- if(cache.size>300)cache.clear()
- }
+ worker.onmessage=e=>{worker.terminate();worker=null;done(e.data)}
  worker.postMessage(pending)
 }
 const fmt=r=>r.count?(r.exact?'':'≈ ')+pct(r.eq):'—'
@@ -323,11 +325,118 @@ function askPrediction(){
  })
 }
 
+
+const seats=['UTG','HJ','CO','BTN','SB'],seatNames=['Under the gun','Hijack','Cutoff','Button','Small blind']
+const bands=[
+'AA KK QQ JJ TT 99 88 77 66 AKs AQs AJs ATs A5s A4s KQs KJs KTs QJs QTs JTs T9s 98s AKo AQo AJo KQo',
+'55 44 A9s A8s A7s A3s A2s K9s Q9s J9s T8s 87s 76s ATo KJo QJo',
+'33 22 A6s K8s K7s K6s Q8s J8s 97s 86s 75s 65s 54s A9o KTo QTo JTo',
+'K5s K4s K3s K2s Q7s Q6s Q5s Q4s J7s J6s T7s T6s 96s 85s 74s 64s 53s 43s A8o A7o A6o A5o A4o A3o A2o K9o K8o Q9o J9o T9o 98o',
+'Q3s Q2s J5s J4s J3s T5s 95s 84s 73s 63s 52s 42s K7o K6o K5o Q8o J8o T8o 97o 87o 76o'
+].map(s=>s.split(' '))
+const openings=seats.map((_,i)=>bands.slice(0,i+1).flat())
+const freq=list=>(list.reduce((sum,k)=>sum+groups.get(k).length,0)/13.26).toFixed(1)+'%'
+function seatButtons(){
+ $('positions').innerHTML='<div class=cap>6-max · First to raise · 100 BB</div><div class=row>'+seats.map((s,i)=>'<button onclick="rangePreset(openings['+i+'])" title="'+seatNames[i]+'">'+s+' '+freq(openings[i])+'</button>').join('')+'</div><p>Illustrative opening ranges before blockers. Later seats face fewer players. SB uses a raise-or-fold strategy against BB. Select a seat to replace the range, then edit the grid.</p>'
+}
+let reading=false,who,stepNo,heroCards,runout,remaining,buckets,chosen,reference,lineHistory,pointsRead,styleRead
+const bandNames=['Core opens','Hijack additions','Cutoff additions','Button additions','Small blind additions','Other hands']
+const categories=['Two pair or better','Top pair or overpair','Flush or straight draw','Other pair','Unpaired, no draw','Missed draw']
+function drawNow(cards){
+ if([...suits].some(s=>cards.filter(c=>c[1]===s).length===4))return true
+ let vals=new Set(cards.map(c=>c[0]))
+ for(let j=0;j<10;j++)if([...('AKQJT98765432A'.slice(j,j+5))].filter(r=>vals.has(r)).length===4)return true
+ return false
+}
+function classify(pair,board){
+ let cards=[...pair,...board],value=strength(cards),kind=Math.floor(value/15**5)
+ if(kind>=2)return 0
+ if(kind===1&&Math.floor(value/15**4)%15>=Math.max(...board.map(c=>14-ranks.indexOf(c[0]))))return 1
+ if(board.length<5&&drawNow(cards))return 2
+ if(kind===1)return 3
+ if(board.length===5&&drawNow(cards.slice(0,-1)))return 5
+ return 4
+}
+function stopCalc(){if(worker){worker.terminate();worker=null}}
+function beginRead(i){
+ stopCalc();reading=true;training=drill=false;who=i;stepNo=0;lineHistory=[];pointsRead=0
+ styleRead=pick([0,1])
+ let [h,flop,turn,river]=pick([['K1J2','K08041','22','Q3'],['A2T3','A19050','72','23'],['Q2J1','Q07031','T2','63'],['T3T1','J08250','32','A1'],['A0Q0','K09042','61','23'],['K2Q1','Q08051','32','T0']])
+ let perm=pick(['♠♥♦♣','♥♦♣♠','♦♣♠♥','♣♠♥♦'])
+ const decode=s=>s.match(/../g).map(c=>c[0]+perm[c[1]])
+ heroCards=decode(h);runout=decode(flop+turn+river)
+ remaining=[...groups].flatMap(([key,cs])=>cs.filter(c=>!c.some(x=>heroCards.includes(x))).map(pair=>({key,pair})))
+ readStreet()
+}
+function readStreet(){
+ stopCalc()
+ let board=runout.slice(0,sizes[stepNo]),available=remaining.filter(o=>!o.pair.some(c=>board.includes(c)))
+ let names=stepNo?categories:bandNames
+ buckets=names.map(()=>[])
+ for(let o of available){
+ let ix=stepNo?classify(o.pair,board):bands.findIndex(b=>b.includes(o.key))
+ buckets[ix<0?5:ix].push(o)
+ }
+ let target=stepNo===0?seats.map((_,i)=>i).filter(i=>i<=who):stepNo===1?(styleRead?[0,1,2]:[0,1,2,3]):stepNo===2?(styleRead?[1,2,3]:[0,1,2]):styleRead?[0,1,5]:[0,5]
+ reference=target.filter(i=>buckets[i].length)
+ chosen=new Set(buckets.map((b,i)=>i).filter(i=>buckets[i].length))
+ const acts=[seats[who]+' opens to '+(who===4?'3':'2.5')+' BB',styleRead?'Bets ⅔ pot':'Bets ⅓ pot',styleRead?'Checks':'Bets ¾ pot',styleRead?'Bets ⅔ pot':'Bets 1.2× pot']
+ let act=(stepNo?(who===4?'They act first. ':'You check. '):'First in. ')+acts[stepNo]
+ let clues=['Each opener adds their own band to all earlier bands. Remove anything wider. The BB is you.',styleRead?'They bet top pair or better, overpairs and draws. They check weaker pairs without a draw and air.':'They bet every pair or better and every draw. They check unpaired hands without a draw.',styleRead?'They check one pair and draws for pot control. Two pair or better would keep betting.':'They keep betting top pair or better, overpairs and draws. They check weaker pairs without a draw.',!styleRead?'They bet two pair or better for value and bluff with unpaired missed draws. One pair checks.':'They value bet top pair or better and overpairs. They also bluff with unpaired missed draws.']
+ $('lab').classList.add('reading');$('streetBar').innerHTML='';$('positions').innerHTML=''
+ for(let id of ['explore','predict','drills','readBtn'])$(id).className=id==='readBtn'?'active':''
+ $('score').textContent=pointsRead+' / 8 points'
+ $('intro').textContent='You defend the big blind heads-up. Filter the hands that take each action, then estimate your equity. The next street uses the model range after each action. These are simplified player tendencies, not solver charts.'
+ $('reading').innerHTML='<div class=row>'+seats.map((s,i)=>'<button class="'+(who===i?'active':'')+'" onclick="beginRead('+i+')">'+s+'</button>').join('')+'<button onclick="beginRead(who)">New hand</button></div><p>Choose a seat to restart · '+seatNames[who]+' vs BB · 100 BB effective · 6-max cash</p><div class=grid><article><div class=cap>'+streets[stepNo]+' · '+(stepNo+1)+' of 4</div><h2>'+act+'</h2><div class=felt><small>Your hand</small><h2>'+heroCards.join(' ')+'</h2><small>Board</small><h2>'+(board.join(' ')||'No cards yet')+'</h2></div><p><b>Opponent read</b> · '+clues[stepNo]+'</p><p>'+remaining.length+' prior combos − '+(remaining.length-available.length)+' newly blocked = '+available.length+' before this action.</p><form id=filterForm><b>Keep the groups that fit</b><div id=filters></div><label for=yourEq>Your equity after the action (%)</label><input id=yourEq type=number required min=0 max=100 step=any><p>One point for the range, one for equity within 5 points of the model.</p><button class=primary id=checkLine>Recalculate equity</button></form><div id=review aria-live=polite></div></article><article><h2>Range after your edits</h2><div id=liveCount></div><div id=readMatrix></div><p id=inspect>Tap a cell to see individual combinations.</p><p>Each combo belongs to one group. Strong made hands come first, then top pair or overpair, then four cards to a flush or straight, then other pairs. Only unpaired missed draws count as bluffs here.</p><h2>Hand history</h2><div id=past></div></article></div>'
+ $('past').innerHTML=lineHistory.join('')||'No prior actions.'
+ buckets.forEach((b,i)=>{
+ if(!b.length)return
+ let el=document.createElement('div')
+ el.innerHTML='<label class=option><input type=checkbox checked> '+names[i]+' · '+b.length+'</label><details><summary>Inspect group</summary>'+[...new Set(b.map(x=>x.key))].join(', ')+'</details>'
+ el.querySelector('input').onchange=e=>{if(e.target.checked)chosen.add(i);else chosen.delete(i);refreshRead()}
+ $('filters').append(el)
+ })
+ refreshRead()
+ $('filterForm').onsubmit=e=>{
+ e.preventDefault()
+ let guess=+$('yourEq').value,user=[...chosen].sort().flatMap(i=>buckets[i]),model=reference.flatMap(i=>buckets[i])
+ let diff=buckets.flatMap((b,i)=>b.length&&chosen.has(i)!==reference.includes(i)?[(chosen.has(i)?'Remove ':'Keep ')+names[i]+' ('+b.length+')']:[])
+ $('filterForm').querySelectorAll('input,button').forEach(x=>x.disabled=true)
+ $('review').innerHTML='<p>Evaluating the ranges…</p>'
+ let task=list=>({hero:heroCards,board,dead:'',range:list.map(o=>o.pair).sort()})
+ runTasks([available,user,model].map(task),([prior,yours,answer])=>{
+ pointsRead+=Number(!diff.length)+Number(Math.abs(guess-100*answer.eq)<=5+1e-9)
+ $('score').textContent=pointsRead+' / 8 points'
+ let delta=100*(answer.eq-prior.eq)
+ let hist='<p><b>'+streets[stepNo]+' · '+acts[stepNo]+'</b><br>'+available.length+' → '+model.length+' combos · '+fmt(prior)+' → '+fmt(answer)+'</p>'
+ lineHistory.push(hist);$('past').innerHTML=lineHistory.join('')
+ $('review').innerHTML='<h2>'+(!diff.length?'Range correct':'Adjust your range')+'</h2><p>'+diff.join(' · ')+'</p><p>Your guess was '+guess+'%. Your selected '+user.length+' combos give you <b>'+fmt(yours)+'</b>.</p>'+hist+'<p>On the same board, the action changes your equity by '+(delta>0?'+':'')+delta.toFixed(2)+' percentage points. '+(model.length===available.length?'All remaining combos fit this action.':delta<0?'The hands removed were easier for you to beat.':delta>0?'The hands removed were harder for you to beat.':'The removed hands leave equity unchanged.')+'</p><p>Grid updated to the model. Each legal combo is equally likely. ≈ uses 20,000 simulations. Small changes may be noise.</p><button class=primary id=advanceRead>'+(stepNo===3?'Score '+pointsRead+'/8 · New hand':(stepNo===2&&styleRead?(who===4?'Check back and see the ':'See the '):'Call and see the ')+streets[stepNo+1].toLowerCase())+'</button>'
+ drawRead(model);remaining=model
+ $('advanceRead').onclick=()=>{if(stepNo===3)beginRead(pick([0,1,2,3,4]));else{stepNo++;readStreet()}$('reading').scrollIntoView()}
+ $('review').scrollIntoView({block:'nearest'})
+ })
+ }
+}
+function refreshRead(){
+ let list=[...chosen].flatMap(i=>buckets[i]);$('checkLine').disabled=!list.length;drawRead(list)
+}
+function drawRead(list){
+ $('liveCount').textContent=list.length+' live combinations'
+ $('inspect').textContent='Tap a cell to see individual combinations.'
+ $('readMatrix').innerHTML=''
+ for(let key of groups.keys()){
+ let subset=list.filter(o=>o.key===key),b=document.createElement('button')
+ b.innerHTML=key+'<span>'+subset.length+'</span>';b.setAttribute('aria-pressed',!!subset.length)
+ b.onclick=()=>{$('inspect').textContent=key+' · '+(subset.map(o=>o.pair.join('')).join(' · ')||'No live combinations')}
+ $('readMatrix').append(b)
+ }
+}
+
 const labButton='<button onclick="openLab()" id="labTab">♠ Range grid</button>'
 function openLab(){
  $('lesson').hidden=$('practice').hidden=true;$('lab').hidden=false
  renderTabs();$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.id==='labTab'))
- paint();window.scrollTo(0,0)
+ if(reading)beginRead(who);else paint();window.scrollTo(0,0)
 }
 function rangePreset(list){
  selected=new Set(list);focus=list[0]||'AA';paint()
@@ -350,6 +459,7 @@ function picker(i){
  return '<select aria-label="'+(i<2?'Hero ':i<7?'Board ':'Extra blocker ')+(i+1)+'" '+(drill||training?'disabled':'')+' onchange="changeCard('+i+',this.value)">'+(i===7?'<option value="">None</option>':'')+deck.map(c=>'<option '+(c===known[i]?'selected':known.some((x,j)=>visible(j)&&x===c)?'disabled':'')+'>'+c+'</option>').join('')+'</select>'
 }
 function paint(){
+ reading=false;$('lab').classList.remove('reading');$('readBtn').className='';$('reading').innerHTML='';$('positions').innerHTML='';if(!drill&&!training)seatButtons()
  if(worker){worker.terminate();worker=null}
  $('timeline').innerHTML=$('streetBar').innerHTML='';$('predict').className=training?'active':'';if(!training&&!drill)streetControls();
  const a=analyze(),hide=drill&&!reveal
