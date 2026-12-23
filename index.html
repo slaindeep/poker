@@ -6,14 +6,14 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#shortLab{padding:8px 0}#shortLab .row{flex-wrap:wrap;justify-content:flex-start;gap:6px}#shortLab .row button{width:auto}#shortLab select{width:100%;font:600 15px system-ui;background:white;border:1px solid #b6c9be;border-radius:8px;padding:9px;color:inherit}#shortLab label{margin:6px 0;min-width:0}#shortLab article{padding:18px;min-width:0}#shortLab .grid{grid-template-columns:1.08fr 1fr;gap:15px;margin-top:14px}#shortLab .felt{padding:16px}#shortLab .cards{margin-bottom:10px}#shortLab .stats b{font-size:18px}#shortLab p{font-size:14px}#shortLab .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#shortLab h2{margin:12px 0}#shortLab .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}#shortLab .actions button{text-align:left}#tourGrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:12px 0}#tourGrid button{font-size:clamp(9px,1vw,12px);padding:8px 0;border:0;border-radius:4px;letter-spacing:-.3px}#tourGrid .mark{outline:2px solid #161d24;z-index:1}.tc0{background:#e2e5e1}.tc1{background:#9ad7c3}.tc2{background:#efc87b}.tc3{background:#1d584d;color:white}#shortLab .chip{padding:5px;border-radius:4px;font-size:12px;font-weight:650}#shortLab .evrow{display:flex;justify-content:space-between;font-size:14px;margin:4px 0;padding:7px;border-radius:6px;gap:5px}#shortLab .evrow b{white-space:nowrap}#shortLab .best{background:#d9efe0}#shortLab .notes{border-left:3px solid #c0903a;padding-left:12px}#shortLab summary{font-size:14px}#shortLab .muted{color:#50645c}#depthCompare button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:4px 0;font-size:13px}#tourMap:empty{display:none}
+#shortLab{padding:8px 0}#shortLab .row{flex-wrap:wrap;justify-content:flex-start;gap:6px}#shortLab .row button{width:auto}#shortLab select{width:100%;font:600 15px system-ui;background:white;border:1px solid #b6c9be;border-radius:8px;padding:9px;color:inherit}#shortLab label{margin:6px 0;min-width:0}#shortLab article{padding:18px;min-width:0}#shortLab .grid{grid-template-columns:1.08fr 1fr;gap:15px;margin-top:14px}#shortLab .felt{padding:16px}#shortLab .cards{margin-bottom:10px}#shortLab .stats b{font-size:18px}#shortLab p{font-size:14px}#shortLab .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#shortLab h2{margin:12px 0}#shortLab .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}#shortLab .actions button{text-align:left}#tourGrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:12px 0}#tourGrid button{font-size:clamp(9px,1vw,12px);padding:8px 0;border:0;border-radius:4px;letter-spacing:-.3px}#tourGrid .mark{outline:2px solid #161d24;z-index:1}.tc0{background:#e2e5e1}.tc1{background:#9ad7c3}.tc2{background:#efc87b}.tc3{background:#1d584d;color:white}#shortLab .chip{padding:5px;border-radius:4px;font-size:12px;font-weight:650}#shortLab .evrow{display:flex;justify-content:space-between;font-size:14px;margin:4px 0;padding:7px;border-radius:6px;gap:5px}#shortLab .evrow b{white-space:nowrap}#shortLab .best{background:#d9efe0}#shortLab .notes{border-left:3px solid #c0903a;padding-left:12px}#shortLab summary{font-size:14px}#shortLab .muted{color:#50645c}#depthCompare button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:4px 0;font-size:13px}#shortLab .presetLine{width:100%;display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:13px}#priceModes{margin-bottom:12px}#prizeConfig .row button,#tourMap button:not(#tourGrid button){padding:8px;font-size:13px}#prizeConfig details{margin:12px 0}#prizeConfig .payoutInputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#prizeConfig input,#prizeConfig select{width:100%;font-size:14px;padding:7px 4px}#prizeConfig table,.priceTable{border-collapse:collapse;font-size:14px;width:100%;table-layout:fixed}#prizeConfig td,.priceTable td,.priceTable th{padding:6px 2px;text-align:center;border-bottom:1px solid #e1e7e2}#prizeConfig th:first-child{width:17%}#prizeConfig th:nth-child(2){width:23%}#prizeConfig #payError{color:#aa3424}#prizeConfig input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#156149}.seatStrip,.threePrices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;font-size:11px;text-align:center}.threePrices{grid-template-columns:repeat(3,1fr);font-size:14px}.seatStrip span,.threePrices div{background:#ecf0eb;padding:6px 0;border-radius:5px;overflow-wrap:anywhere}.seatStrip .watchSeat{background:#f6dfac}.seatStrip .oppSeat{background:#b4d9c5}.seatStrip .heroSeat{background:#145342;color:white}.threePrices b,.seatStrip b{display:block}.threePrices b{font-size:clamp(12px,1.35vw,17px)}#tourGrid .shifted{box-shadow:inset 0 0 0 2px #d75a36}#tourMap .row{margin:9px 0}@media(max-width:480px){.priceTable{font-size:12px}.seatStrip{grid-template-columns:repeat(4,1fr)}}#tourMap:empty{display:none}
 @media(max-width:880px){#shortLab .grid{grid-template-columns:1fr}#shortLab .controls{grid-template-columns:1fr 1fr}#shortLab article{padding:11px}#tourGrid button{font-size:clamp(8px,2.55vw,14px)}}
 </style>
 <section id=shortLab hidden>
-<div class=cap>8-handed tournaments · Chip EV</div><h1>Short stacks</h1>
+<div class=cap id=shortCap></div><h1>Short stacks</h1><div class=row id=priceModes></div>
 <div id=depths class=row></div>
 <div class=grid><article>
-<div class=controls id=shortSettings></div>
+<div class=controls id=shortSettings></div><div id=prizeConfig></div>
 <div id=shortSpot></div>
 <div id=shortAnswer></div>
 <div id=focusShort></div><div class=row><button onclick="shortRandom()">Next spot →</button><button onclick="shortExample()">AQ vs UTG</button></div>
@@ -21,10 +21,10 @@
 <div id=shortReview></div>
 <div id=tourMap></div>
 <details><summary>Model assumptions and limits</summary>
-<p>This is a heads-up chip EV exercise. Only the opener continues. Other players fold, including everyone behind you. Both players start with the displayed effective stack, including live blinds. The ante is dead money and already posted separately.</p>
+<div id=icmRules><p>Eight players remain. The Independent Chip Model assigns first place in proportion to chip stacks, then repeats for each lower place among remaining players. A busted player takes eighth. Payouts are in dollars. Stacks are measured after the BB ante, before live blinds. If switching seats or open size makes the opener too short, their modeled stack becomes the open plus 1 BB.</p><p>Fold assumes the opener wins the pot. If you enter, players behind can challenge in order. Their ranges are fixed, with your blockers removed. Only the first continuing player is modeled. They play for the smaller stack, and the opener folds. You call or fold optimally against a squeeze. Players at or below the opening size are skipped. No multiway pots, cold flats, side pots or bounties.</p><p>Opener ranges are illustrative and stay fixed as payouts change. Equity estimates use 24,000 simulations per matchup, treating split pots as fractional wins. Flats use the selected realization percentage times raw equity as a win probability for a checkdown. The model does not solve future betting or equilibrium strategies. Small differences may be noise.</p></div><div id=chipRules><p>This is a heads-up chip EV exercise. Only the opener continues. Other players fold, including everyone behind you. Both players start with the displayed effective stack, including live blinds. The ante is dead money and already posted separately.</p>
 <p>The opening and continuing ranges are teaching examples. All legal combinations within a range have equal weight. Each matchup uses 24,000 simulated boards, including split pots. Small EV differences can be simulation noise.</p>
 <p>Calling uses a share of raw equity to approximate what you collect after the flop. Adjust it to test your assumptions. A small 3-bet can induce a fold, call or shove. The model chooses call or fold against the shove. An all-in has no further betting.</p>
-<p>Players left to act, payout pressure, bounties and unequal tournament stack values can change the best action. This drill does not model ICM or solve for equilibrium.</p></details>
+<p>Players left to act, payout pressure, bounties and unequal tournament stack values can change the best action. This mode does not model ICM or solve for equilibrium.</p></div></details>
 </article></div></section><style>
 .blindStats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0}.blindStats div{background:#e5f2ec;padding:9px 3px;border-radius:9px;text-align:center}.blindStats b{display:block;font-size:clamp(12px,2vw,18px)}.blindStats small{font-size:10px;letter-spacing:0}#reading .track{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dde5df;padding-bottom:6px}#reading .track b{white-space:nowrap}#reading #readGuess,#reading #certainty{width:100%;margin-bottom:12px}#handFeedback{margin-top:18px}#adjust{background:#f0f5ee;padding:12px;margin:12px 0;border-radius:12px}#adjust input{width:100%;accent-color:#12604e;display:block;padding:0;margin:4px 0}#adjust output{float:right;color:#11664e}#adjust p,#bestReport p{font-size:13px}#adjust label{display:block;margin:8px 0}#bestReport:not(:empty){background:#f8f4e8;border-radius:12px;margin:12px 0;padding:12px}#bestReport .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
 @media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
@@ -1365,6 +1365,168 @@ const depthList=[[25,30],[20,25],[15,20],[10,15]]
 const seatList=['UTG','UTG+1','MP','HJ','CO','BTN','SB','BB'],seatOrder=[0,0,1,2,3,4,5]
 const shortActions=['Fold','Call','Small 3-bet','Shove']
 let tour,shortPlayed=0,shortRight=0,shortLocked=false
+
+const paySets=[
+ ['Money bubble',[350,230,150,100,75,55,40,0]],
+ ['Satellite',[100,100,100,100,100,100,100,0]],
+ ['Top three',[500,300,200,0,0,0,0,0]],
+ ['Winner takes all',[1000,0,0,0,0,0,0,0]],
+ ['Final table',[340,220,145,100,75,55,40,25]]
+]
+let pressure={mode:'icm',pay:paySets[0][1].slice(),chips:[32,7,15,24,18,11,5,22],behind:[1,1,1,1,1,1,1,1],active:true,view:'icm'}
+const pressureHands=[[],levels[0],levels.slice(0,2).flat(),levels.slice(0,3).flat()].map(list=>list.map(k=>shortKeys.indexOf(k)))
+// Sum hero's finishing probabilities over subsets of opponents paid first.
+function icmShare(stacks,hero,pay){
+ const others=stacks.filter((x,i)=>i!==hero),mine=stacks[hero]
+ if(mine<=1e-9)return pay[7]
+ const reach=new Float64Array(128);reach[0]=1
+ let value=0
+ for(let mask=0;mask<128;mask++){
+ if(!reach[mask])continue
+ let total=mine,place=0
+ for(let j=0;j<7;j++)if(mask&(1<<j))place++;else total+=others[j]
+ const scale=reach[mask]/total
+ value+=scale*mine*pay[place]
+ for(let j=0;j<7;j++)if(!(mask&(1<<j)))reach[mask|(1<<j)]+=scale*others[j]
+ }
+ return value
+}
+function pressureState(q,payouts=pressure.pay){
+ let stacks=pressure.chips.slice();stacks[q.hero]=q.stack
+ // Keep the open legal after random seat or size changes.
+ if(stacks[q.opp]<=q.size)stacks[q.opp]=q.size+1
+ let m=shortBuild(q,Math.min(q.stack,stacks[q.opp]))
+ let seat=q.hero,op=q.opp,commit=[0,0,0,0,0,0,.5,1]
+ commit[op]=q.size
+ function award(winner,heroPut,oppPut,other=-1,otherPut=0){
+ let paid=commit.slice();paid[seat]=heroPut;paid[op]=oppPut
+ if(other!==-1)paid[other]=otherPut
+ let end=stacks.map((v,i)=>v-paid[i])
+ end[winner]+=paid.reduce((s,v)=>s+v,q.ante)
+ return [end[seat],icmShare(end,seat,payouts)]
+ }
+ let base=award(op,m.posted,m.b)
+ function change(...args){return award(...args).map((v,i)=>v-base[i])}
+ function duel(j,amount){
+ let side=j!==op
+ let outcomes=[seat,j].map(w=>side?change(w,amount,m.b,j,amount):change(w,amount,amount))
+ return outcomes
+ }
+ let risk=[]
+ for(let j=seat+1;j<8;j++){
+ let band=pressure.behind[j],stake=Math.min(q.stack,stacks[j])
+ if(!pressure.active||!band||stake<=m.b)continue
+ risk.push({j,ids:pressureHands[band],stake,show:duel(j,stake),
+ give:[null,change(j,m.b,m.b,j,stake),m.small&&stake>m.raise?change(j,m.raise,m.b,j,stake):null]})
+ }
+ return {m,stacks,base,risk,steal:change(seat,m.posted,m.b),flat:duel(op,m.b),jam:duel(op,m.S),small:m.small?duel(op,m.raise):null,pass:m.small?change(op,m.raise,m.b):null}
+}
+function priceHand(k,ctx,q){
+ let {m,risk}=ctx,r=shortCalc(k,m,q),i=shortKeys.indexOf(k),count=shortCounts[i]
+ let branches=risk.map(p=>{
+ let n=0,w=0
+ for(let j of p.ids){n+=count[j];w+=count[j]*matchup(i,j)}
+ return {...p,prob:n/1225,eq:w/n}
+ })
+ let clear=branches.reduce((a,b)=>a*(1-b.prob),1)
+ let prices=[0,1].map(unit=>{
+ let split=(out,e)=>out[0][unit]*e+out[1][unit]*(1-e)
+ let jam=split(ctx.jam,r.vs.eq),smallCall=split(ctx.jam,r.jam.eq)
+ let all=r.fold*ctx.steal[unit]+(1-r.fold)*jam
+ let raw=[0,split(ctx.flat,r.raw.eq*q.real/100),null,all]
+ if(m.small)raw[2]=r.cf*ctx.steal[unit]+r.flat.n/r.raw.n*split(ctx.small,r.flat.eq*q.real/100)+r.jam.n/r.raw.n*Math.max(ctx.pass[unit],smallCall)
+ let values=raw.map((v,a)=>{
+ if(v===null||!a)return v
+ let result=0,reach=1
+ for(let p of branches){
+ let action=split(p.show,p.eq)
+ if(a<3&&p.give[a])action=Math.max(action,p.give[a][unit])
+ result+=reach*p.prob*action;reach*=1-p.prob
+ }
+ return result+reach*v
+ })
+ let best=values.reduce((j,x,id)=>x!==null&&x>values[j]+1e-9?id:j,0)
+ let ideal=raw.reduce((j,x,id)=>x!==null&&x>raw[j]+1e-9?id:j,0)
+ return {values,raw,best,ideal,jam,callJam:m.small&&smallCall>=ctx.pass[unit]}
+ })
+ return {r,branches,chip:prices[0],icm:prices[1],clear}
+}
+function threshold(pair,u){let a=pair[0][u],b=pair[1][u];return -b/(a-b)}
+function payText(v){return (v>=.005?'+':'')+money(Math.abs(v)<.005?0:v)}
+function redrawPressure(){
+ let locked=shortLocked
+ shortRefresh(locked)
+ if(locked)shortReveal()
+}
+function setPressureMode(mode){
+ pressure.mode=mode;pressure.view='icm';redrawPressure()
+}
+function loadPayout(n){
+ pressure.pay=paySets[n][1].slice();redrawPressure()
+}
+function applyPressure(){
+ let p=[],s=[],b=[]
+ for(let j=0;j<8;j++){
+ p.push($('prize'+j).valueAsNumber)
+ s.push($('seatStack'+j).valueAsNumber)
+ b.push($('seatRisk'+j)?+$('seatRisk'+j).value:pressure.behind[j])
+ }
+ let fail=msg=>{$('payError').textContent=msg}
+ if(p.some((v,j)=>!Number.isFinite(v)||v<0||v>1e9||j>0&&v>p[j-1])||!p[0])return fail('Enter nonnegative payouts from largest to smallest, with a positive first prize.')
+ if(s.some(v=>!Number.isFinite(v)||v<1.5||v>1000))return fail('Use 1.5 to 1,000 BB for each stack.')
+ if(s[tour.opp]<=tour.size)return fail('The opener needs more than the opening size. Reduce the open or increase their stack.')
+ pressure.pay=p;pressure.chips=s;pressure.behind=b;redrawPressure()
+}
+function pressureControls(){
+ $('chipRules').hidden=pressure.mode==='icm';$('icmRules').hidden=pressure.mode!=='icm'
+ let q=tour,on=pressure.mode==='icm',el=$('prizeConfig'),keep=$('seatEdit')?.open
+ $('shortCap').textContent='8-handed tournaments · '+(on?'Independent Chip Model':'Chip EV')
+ $('priceModes').innerHTML='<button class="'+(!on?'active':'')+'" onclick="setPressureMode(\'chips\')">Chip EV · equal stacks</button><button class="'+(on?'active':'')+'" onclick="setPressureMode(\'icm\')">ICM & bubble</button>'
+ if(!on){el.innerHTML='';return}
+ let pay=pressure.pay,n=pay.filter(v=>v>0).length
+ let inputs=seatList.map((name,j)=>{
+ let role=j===q.hero?'You':j===q.opp?'Opener':j>q.hero?'Behind':'Folded'
+ let amount=j===q.hero?q.stack:j===q.opp?Math.max(pressure.chips[j],pressure.chips[j]<=q.size?q.size+1:0):pressure.chips[j]
+ let select=j>q.hero?'<select id=seatRisk'+j+' aria-label="'+name+' action behind">'+['Always folds','QQ+, AK','TT+, AQs+, AKo','88+, AJs+, AQo+'].map((l,t)=>'<option value="'+t+'" '+(pressure.behind[j]===t?'selected':'')+'>'+l+'</option>').join('')+'</select>':role
+ return '<tr><th>'+name+'</th><td><input aria-label="'+name+' stack" type=number step=any id=seatStack'+j+' value="'+amount+'" '+(j===q.hero?'readonly':'')+'></td><td>'+select+'</td></tr>'
+ }).join('')
+ let preset=paySets.findIndex(x=>x[1].join()===pay.join())
+ el.innerHTML='<h2>Payout pressure</h2><div class=row>'+paySets.map(([name],j)=>'<button class="'+(preset===j?'active':'')+'" onclick="loadPayout('+j+')">'+name+'</button>').join('')+'</div><p><b>'+n+' paid · '+(n===7?'On the bubble':n===8?'In the money':(8-n)+' eliminations to cash')+'</b> · '+money(pay.reduce((a,b)=>a+b,0))+' pool</p><details id=seatEdit '+(keep?'open':'')+'><summary>Edit payouts, stacks and ranges</summary><div class=payoutInputs>'+pay.map((v,j)=>'<label>Place '+(j+1)+'<input type=number step=any id=prize'+j+' value="'+v+'"></label>').join('')+'</div><p>Use zero for unpaid places. Set your stack above. All stacks include live blinds, after the ante. The opener must cover the open.</p><table><thead><tr><th>Seat</th><th>BB</th><th>Role or range</th></tr></thead><tbody>'+inputs+'</tbody></table><p id=payError role=alert></p><button class=primary onclick="applyPressure()">Apply table changes</button></details><label class=switchRisk><input type=checkbox '+(pressure.active?'checked':'')+' onchange="pressure.active=this.checked;redrawPressure()"> Model players left to act ('+(7-q.hero)+')</label>'
+}
+
+function pressurePrompt(q){
+ let ctx=pressureState(q),m=ctx.m,hand=groups.get(q.hand)[0],r=priceHand(q.hand,ctx,q)
+ let can=ctx.risk.length
+ $('score').textContent=prizeRight+' / '+prizePlayed+' ICM correct'
+ $('shortSpot').innerHTML='<div class=felt><small>'+seatList[q.opp]+' opens '+m.b+' BB · You are '+seatList[q.hero]+'</small><div class=cards>'+hand.map(c=>'<div class="card '+('♥♦'.includes(c[1])?'red':'')+'">'+c[0]+'<br>'+c[1]+'</div>').join('')+'</div><div class=stats><div><small>You</small><b>'+q.stack+' BB</b></div><div><small>Opener</small><b>'+ctx.stacks[q.opp]+' BB</b></div><div><small>Pot</small><b>'+ +m.pot.toFixed(2)+' BB</b></div></div></div><p class=notes>'+ (ctx.stacks[q.opp]>=q.stack?'The opener can knock you out.':'You cover the opener. Losing to them alone leaves '+ +(q.stack-m.S).toFixed(2)+' BB.')+' '+(can?can+' active behind · '+pct(1-r.clear)+' estimated chance of a challenge.':'No modeled challenge behind.')+'</p><div class=seatStrip>'+seatList.map((name,j)=>'<span class="'+(j===q.hero?'heroSeat':j===q.opp?'oppSeat':ctx.risk.some(t=>t.j===j)?'watchSeat':'')+'">'+name+'<b>'+ctx.stacks[j]+'</b></span>').join('')+'</div>'
+ $('shortAnswer').innerHTML='<h2>Which play earns the most prize money?</h2><div class=actions>'+['Fold','Call '+ +m.cost.toFixed(2)+' BB','3-bet to '+m.raise+' BB','Shove '+q.stack+' BB'].map((n,i)=>r.icm.values[i]===null?'':'<button onclick="shortGrade('+i+')">'+n+'</button>').join('')+'</div><p>Stack numbers are in BB. '+(m.small?'':'Small 3-bets are omitted if they commit 58% or more of the effective stack.')+'</p>'
+ $('shortReview').innerHTML='<h2>What is survival worth?</h2><p>Folding leaves an estimated <b>'+money(ctx.base[1])+'</b> in expected payouts. This is the baseline. Even doubling your chips may earn less than you risk by busting.</p><p>Look at the shortest stacks and who covers you. Would a player behind call your shove? What happens if you wait for a shorter stack to bust?</p><button class=primary onclick="shortReveal()">Compare ranges without scoring</button>'
+ $('tourMap').innerHTML=''
+}
+let prizeRight=0,prizePlayed=0
+function gradePressure(id){
+ let q=tour,r=priceHand(q.hand,pressureState(q),q),loss=r.icm.values[r.icm.best]-r.icm.values[id]
+ prizePlayed++;if(loss<.005)prizeRight++
+ $('score').textContent=prizeRight+' / '+prizePlayed+' ICM correct'
+ revealPressure('You chose '+shortActions[id]+' · '+(loss<.005?'best to the cent':money(loss)+' below best'))
+}
+function revealPressure(note=''){
+ shortLocked=true
+ $('shortAnswer').querySelectorAll('button').forEach(b=>b.disabled=true)
+ let q=tour,ctx=pressureState(q),m=ctx.m,all=shortKeys.map(k=>priceHand(k,ctx,q)),now=all[shortKeys.indexOf(q.hand)],c=now.chip,d=now.icm
+ let w=threshold(ctx.jam,0),v=threshold(ctx.jam,1),swing=ctx.jam[0][1]-ctx.jam[1][1]
+ let changed=all.filter(o=>o.chip.best!==o.icm.best).length,behind=all.filter(o=>o.icm.best!==o.icm.ideal).length
+ let fmtDelta=x=>(x>=0?'+':'')+(x*100).toFixed(1)+' points'
+ let behindText=ctx.risk.length?'<p>Players behind change the best action for <b>'+behind+' hands</b>. For '+q.hand+', shoving changes from '+payText(d.raw[3])+' if they fold to '+payText(d.values[3])+' with their ranges.</p>':'<p>No player behind is modeled as continuing.</p>'
+ $('shortReview').innerHTML='<div class=cap>'+q.hand+' · Estimated prize EV</div><h2>'+shortActions[d.best]+' · '+payText(d.values[d.best])+'</h2>'+(note?'<p>'+note+'</p>':'')+'<p>'+ (c.best===d.best?'Chip EV agrees.':'Chip EV favors '+shortActions[c.best].toLowerCase()+'. Payout pressure changes the decision.')+'</p><table class=priceTable><thead><tr><th>Action</th><th>Chip EV</th><th>ICM Δ</th></tr></thead><tbody>'+shortActions.map((a,i)=>d.values[i]===null?'':'<tr><th>'+a+'</th><td class="'+(c.best===i?'best':'')+'">'+bbText(c.values[i])+'</td><td class="'+(d.best===i?'best':'')+'">'+payText(d.values[i])+'</td></tr>').join('')+'</tbody></table><p>Both columns measure the change from folding. Chip EV keeps the same stacks and players behind.</p><h2>Risk premium</h2>'+(swing<1e-6?'<p>Your payout does not change across these all-in outcomes.</p>':'<p>If only the opener calls your shove, you need <b>'+pct(w)+'</b> equity to break even in chips and <b>'+pct(v)+'</b> in prize money ('+fmtDelta(v-w)+'). Your estimated equity when called is '+pct(now.r.vs.eq)+'.</p>')+'<p>Estimated payouts after folding, winning or losing the all-in against the opener</p><div class=threePrices>'+['Fold','Win','Lose'].map((l,j)=>'<div>'+l+'<b>'+money(ctx.base[1]+[0,ctx.jam[0][1],ctx.jam[1][1]][j])+'</b></div>').join('')+'</div><p>These thresholds exclude fold equity. The opener folds to a shove '+pct(now.r.fold)+' of the time if everyone behind folds.</p>'+behindText+'<details><summary>See the math and modeled ranges</summary><p>Break-even equity = payout lost on a loss ÷ (payout gained on a win + payout lost on a loss). Here you risk '+money(-ctx.jam[1][1])+' to gain '+money(ctx.jam[0][1])+'.</p><p>Raw equity against the open is '+pct(now.r.raw.eq)+'. Calling uses '+pct(now.r.raw.eq*q.real/100)+' after the realization adjustment.</p><p>Opens · '+m.ids.map(i=>shortKeys[i]).join(' ')+'</p><p>Calls your shove · '+m.shoves.map(i=>shortKeys[i]).join(' ')+'</p>'+(m.small?'<p>Facing the opener’s rejam after your small 3-bet, '+(d.callJam?'call':'fold')+' under ICM. They rejam '+m.jams.map(i=>shortKeys[i]).join(' ')+' and flat '+(m.flats.map(i=>shortKeys[i]).join(' ')||'nothing')+'.</p>':'')+ctx.risk.map((p,j)=>'<p>'+seatList[p.j]+' · '+pct(now.branches[j].prob)+' chance of entering if action reaches them · '+p.ids.map(i=>shortKeys[i]).join(' ')+'</p>').join('')+'</details>'
+ $('shortReview').insertAdjacentHTML('beforeend','<details><summary>Same hand under other payouts</summary><p>Stacks, cards and opponent ranges stay fixed. Each result is the advantage over folding as a percentage of that prize pool.</p>'+paySets.map(([name,pay],idx)=>{
+ let u=priceHand(q.hand,pressureState(q,pay),q).icm
+ return '<button class="presetLine" onclick="loadPayout('+idx+')"><span>'+name+'</span><b>'+shortActions[u.best]+' · '+(100*u.values[u.best]/pay.reduce((a,b)=>a+b)).toFixed(2)+'%</b></button>'
+ }).join('')+'</details>')
+ let view=pressure.view,rows=all.map(o=>view==='icm'?o.icm.best:view==='chip'?o.chip.best:o.icm.ideal)
+ $('tourMap').innerHTML='<h2>Range comparison</h2><p>ICM changes <b>'+changed+' of 169</b> hand classes. Outlined cells differ from '+(view==='quiet'?'ICM with players behind':'the other EV model')+'. Tap a hand for its numbers.</p><div class=row>'+[['icm','ICM'],['chip','Chips'],['quiet','ICM · all behind fold']].map(([id,n])=>'<button class="'+(view===id?'active':'')+'" onclick="pressure.view=\''+id+'\';revealPressure()">'+n+'</button>').join('')+'</div><div class=row>'+shortActions.map((name,i)=>'<span class="chip tc'+i+'">'+name+' '+rows.filter(x=>x===i).length+'</span>').join('')+'</div><div id=tourGrid>'+shortKeys.map((key,i)=>'<button class="tc'+rows[i]+((view==='quiet'?all[i].icm.ideal!==all[i].icm.best:all[i].icm.best!==all[i].chip.best)?' shifted':'')+(q.hand===key?' mark':'')+'" title="'+key+' · '+shortActions[rows[i]]+'" onclick="shortChange(\'hand\',\''+key+'\')">'+key+'</button>').join('')+'</div><h2>Same hand at each depth</h2><div id=depthCompare>'+[10,15,20,25,30].map((s,i)=>{let a={...q,stack:s},z=priceHand(a.hand,pressureState(a),a).icm;return '<button onclick="tour.band='+Math.max(0,3-i)+';shortChange(\'stack\','+s+')"><b>'+s+' BB</b><span>'+shortActions[z.best]+'</span><span>'+payText(z.values[z.best])+'</span></button>'}).join('')+'</div>'
+}
+
 function shortExample(){
  tour={band:2,stack:15,hero:2,opp:0,size:2.5,ante:1,hand:'AQo',width:0,stick:0,real:90,focus:0}
  shortRefresh()
@@ -1386,8 +1548,8 @@ function shortRandom(){
  do{a.hand=pick(pick([shortKeys,bands[0],bands[1],bands[2],bands[3]]))}while(a.hand===old)
  shortRefresh()
 }
-function shortBuild(q){
- let S=q.stack,b=q.size,posted=q.hero===7?1:0,dead=1.5-posted-(q.opp===6?.5:0)+q.ante
+function shortBuild(q,effective=q.stack){
+ let S=effective,b=q.size,posted=q.hero===7?1:0,dead=1.5-posted-(q.opp===6?.5:0)+q.ante
  let pot=dead+b+posted,cost=b-posted,matched=dead+2*b,all=dead+2*S
  let seat=seatOrder[q.opp],width=Math.max(0,Math.min(5,seat+q.width))
  let opens=rangesShort[width].slice()
@@ -1424,7 +1586,7 @@ function shortCalc(k,m,q){
 const bbText=x=>(x>.0049?'+':'')+(Math.abs(x)<.005?0:x).toFixed(2)+' BB'
 function shortSettings(){
  let q=tour
- $('depths').innerHTML=depthList.map(([lo,hi],i)=>'<button class="'+(q.band===i?'active':'')+'" onclick="tour.band='+i+';tour.stack='+lo+';shortRefresh()">'+lo+'–'+hi+' BB</button>').join('')
+ $('depths').innerHTML=depthList.map(([lo,hi],i)=>'<button class="'+(q.band===i?'active':'')+'" onclick="tour.band='+i+';tour.stack='+lo+';redrawPressure()">'+lo+'–'+hi+' BB</button>').join('')
  function field(label,key,list){
  return '<label>'+label+'<select aria-label="'+label+'" onchange="shortChange(\''+key+'\',this.value)">'+list.map(item=>{let [v,n]=Array.isArray(item)?item:[item,item];return '<option value="'+v+'" '+(q[key]===v?'selected':'')+'>'+n+'</option>'}).join('')+'</select></label>'
  }
@@ -1441,7 +1603,8 @@ function shortChange(k,v){
 }
 function shortRefresh(reveal=false){
  shortLocked=reveal
- shortSettings()
+ shortSettings();pressureControls()
+ if(pressure.mode==="icm")return pressurePrompt(tour)
  let q=tour,m=shortBuild(q),r=shortCalc(q.hand,m,q)
  let hand=groups.get(q.hand)[0],labels=['Fold','Call '+m.cost+' BB','3-bet to '+m.raise+' BB','Shove '+m.S+' BB']
  $('score').textContent=shortRight+' / '+shortPlayed+' within 0.1 BB'
@@ -1453,12 +1616,14 @@ function shortRefresh(reveal=false){
 }
 function shortGrade(id){
  if(shortLocked)return
+ if(pressure.mode==="icm")return gradePressure(id)
  let m=shortBuild(tour),r=shortCalc(tour.hand,m,tour),loss=r.values[r.best]-r.values[id]
  shortPlayed++;if(loss<=.1)shortRight++
  shortRefresh(true);shortReveal('You chose '+shortActions[id]+' · '+(loss<=.1?'within 0.1 BB':loss.toFixed(2)+' BB below best'))
  $('shortReview').scrollIntoView({block:'nearest'})
 }
 function shortReveal(note=''){
+ if(pressure.mode==='icm')return revealPressure(note)
  shortLocked=true
  $('shortAnswer').querySelectorAll('button').forEach(b=>b.disabled=true)
  let q=tour,m=shortBuild(q),r=shortCalc(q.hand,m,q)
