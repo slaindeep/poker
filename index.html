@@ -6,12 +6,12 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#adjust{background:#f0f5ee;padding:12px;margin:12px 0;border-radius:12px}#adjust input{width:100%;accent-color:#12604e;display:block;padding:0;margin:4px 0}#adjust output{float:right;color:#11664e}#adjust p,#bestReport p{font-size:13px}#adjust label{display:block;margin:8px 0}#bestReport:not(:empty){background:#f8f4e8;border-radius:12px;margin:12px 0;padding:12px}#bestReport .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+.blindStats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0}.blindStats div{background:#e5f2ec;padding:9px 3px;border-radius:9px;text-align:center}.blindStats b{display:block;font-size:clamp(12px,2vw,18px)}.blindStats small{font-size:10px;letter-spacing:0}#reading .track{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dde5df;padding-bottom:6px}#reading .track b{white-space:nowrap}#reading #readGuess,#reading #certainty{width:100%;margin-bottom:12px}#handFeedback{margin-top:18px}#adjust{background:#f0f5ee;padding:12px;margin:12px 0;border-radius:12px}#adjust input{width:100%;accent-color:#12604e;display:block;padding:0;margin:4px 0}#adjust output{float:right;color:#11664e}#adjust p,#bestReport p{font-size:13px}#adjust label{display:block;margin:8px 0}#bestReport:not(:empty){background:#f8f4e8;border-radius:12px;margin:12px 0;padding:12px}#bestReport .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
 @media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
 <div class=cap>All streets • Heads-up Hold’em</div><h1>Range & blockers</h1>
-<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button><button id=readBtn onclick="beginRead(3)">Read a range</button><button id=profileBtn onclick="profileGame()">Player profiles</button><button id=evBtn onclick="showEV()">Action EV</button></div>
+<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button><button id=readBtn onclick="beginRead(3)">Read a range</button><button id=profileBtn onclick="profileGame()">Player profiles</button><button id=evBtn onclick="showEV()">Action EV</button><button id=blindBtn onclick="openMatch()">Hidden opponent</button></div>
 <p id=intro></p>
 <div id=reading></div><div id=positions></div><div class=row id=streetBar></div><div class=grid id=labGrid><article><h2>Opponent’s range</h2>
 <div class=row id=presets></div>
@@ -724,6 +724,7 @@ function newEV(facing=Math.random()<.5,st=1){
  prepareEV(h)
 }
 function showEV(){
+ leaveBlind()
  cancelSearch()
  if(evHand?.recalc){reprice(evHand);evHand.recalc=false}
  let anchor=keepEditor?$('adjust')?.getBoundingClientRect().top:null,focusId=keepEditor?document.activeElement?.id:null
@@ -780,6 +781,7 @@ function explainEV(){
 }
 
 function profileGame(reset=false,st){
+ leaveBlind()
  sizing=false;$('evBtn').className=''
  stopCalc();profileMode=true;reading=training=drill=false
  if(!spot&&!reset){
@@ -844,6 +846,7 @@ function reviewProfiles(){
 }
 
 function beginRead(i){
+ leaveBlind()
  sizing=false;$('evBtn').className=''
  profileMode=false;$('profileBtn').className=''
  stopCalc();reading=true;training=drill=false;who=i;stepNo=0;lineHistory=[];pointsRead=0
@@ -920,10 +923,148 @@ function drawRead(list){
 }
 
 const labButton='<button onclick="openLab()" id="labTab">♠ Range grid</button>'
+
+let blindMode=false,matchData=null,storeOk=true
+const matchKey='river-school-hidden-v1',matchLength=12
+try{
+ let m=JSON.parse(localStorage.getItem(matchKey))
+ function safeRecord(v){
+  if(typeof v==='string')return !/[<>&"']/.test(v)
+  return !v||typeof v!=='object'||Object.values(v).every(safeRecord)
+ }
+ if(m&&safeRecord(m)&&Array.isArray(m.log)&&m.card&&[0,1,2,3].includes(m.id))matchData=m
+}catch{storeOk=false}
+function saveMatch(){
+ try{localStorage.setItem(matchKey,JSON.stringify(matchData))}catch{storeOk=false}
+}
+function fixedProfiles(fn){
+ let saved=tunes
+ try{tunes=defaultsEV;return fn()}finally{tunes=saved}
+}
+function matchDeal(){
+ let m=matchData
+ let h={hero:[],board:[],st:3,stack:300,pot:100,bets:[false,false,false,false]}
+ const bag=deck.slice()
+ function take(){return bag.splice(Math.floor(Math.random()*bag.length),1)[0]}
+ do{
+ let a=take(),b=take()
+ if(a[1]===b[1]||a[0]===b[0]||[a,b].every(c=>ranks.indexOf(c[0])<7)){h.hero=[a,b];break}
+ bag.push(a,b)
+ }while(true)
+ while(h.board.length<5){
+ let c=take()
+ if(!h.board.some(v=>v[0]===c[0]))h.board.push(c)
+ }
+ buildWeights(h)
+ let total=h.rows.reduce((v,r)=>v+profiles[m.id][2][r.j],0)
+ let u=Math.random()*total
+ let villain=h.rows.find(r=>(u-=profiles[m.id][2][r.j])<=0)||h.rows.at(-1)
+ h.villain=villain.pair
+ h.sizes=[0]
+ for(let s=1;s<=3;s++){
+ let freq=profiles[m.id][3][villain.kinds[s-1]]/100
+ h.bets[s]=Math.random()<freq
+ let f=Math.random(),mix=mixSizes[m.id]
+ h.sizes[s]=h.bets[s]?[33,67,100][f<mix[0]?0:f<mix[0]+mix[1]?1:2]:0
+ }
+ h.bet=h.sizes[3];delete h.rows
+ m.card=h;m.pending=null;m.review=false;saveMatch()
+}
+function startMatch(){
+ matchData={id:pick([0,1,2,3]),log:[],read:-1,confidence:'Low'}
+ matchDeal();openMatch()
+}
+function matchValues(h){
+ return fixedProfiles(()=>{
+ buildWeights(h)
+ let heroRank=strength(h.hero.concat(h.board))
+ for(let r of h.rows){
+ let v=strength(r.pair.concat(h.board))
+ r.win=heroRank>v?1:heroRank===v?.5:0
+ r.tier=stateOf(r.pair,h.board)%6
+ }
+ aggregateEV(h)
+ let actions=[]
+ for(let [label,x] of evChoices(h)){
+ for(let fold of (x>h.bet&&x<h.stack?[false,true]:[false])){
+ let values=profiles.map((_,i)=>netEV(h,i,x,[0,0,fold]).ev)
+ actions.push({x,fold,label:label+(x>h.bet&&x<h.stack?(fold?' · fold to raise':' · call raise'):''),values,avg:values.reduce((a,b)=>a+b,0)/4})
+ }
+ }
+ return actions
+ })
+}
+function playMatch(x,fold=false){
+ let m=matchData,h=m.card
+ if(m.review||m.done)return
+ if(x>h.bet&&x<h.stack&&m.pending!==x){m.pending=x;saveMatch();openMatch();return}
+ let actions=matchValues(h),chosen=actions.find(a=>a.x===x&&a.fold===fold)
+ if(!chosen)return
+ let best=actions.reduce((a,b)=>a.values[m.id]>=b.values[m.id]?a:b)
+ let neutral=actions.reduce((a,b)=>a.avg>=b.avg?a:b)
+ let r=h.rows.find(o=>o.pair.join()===h.villain.join())
+ let responseName='',showdown=false,paid=x,profit=0
+ if(x<0)responseName='You folded'
+ else if(x===h.bet){responseName='Showdown';showdown=true}
+ else{
+ let [keep,rr]=fixedProfiles(()=>actionEV(m.id,r.tier,h.bet,x,h.pot,h.stack,3)),u=Math.random()
+ if(u>=keep){responseName='They folded';profit=h.pot+h.bet}
+ else if(u<rr){
+ paid=raised(h.bet,x,h.stack)
+ responseName='They raised to $'+paid+(fold?' · you folded':' · you called')
+ if(fold)profit=-x;else showdown=true
+ }else{responseName='They called';showdown=true}
+ }
+ if(showdown)profit=r.win*(h.pot+2*paid)-paid
+ let ev=chosen.values[m.id],gain=ev-neutral.values[m.id],lost=best.values[m.id]-ev
+ m.log.push({read:m.read,confidence:m.confidence,hero:h.hero,board:h.board,sizes:h.sizes,label:chosen.label,ev,gain,lost,profit,showdown,shown:showdown?h.villain:[],responseName,attacked:x>h.bet,bluff:showdown&&h.bet>0&&r.kinds[2]>=4,best:best.label,base:neutral.label,baseEV:neutral.values[m.id],bestEV:best.values[m.id]})
+ delete h.rows;delete h.states;delete h.memo
+ m.review=true;saveMatch();openMatch();$('handFeedback').scrollIntoView({block:'nearest'})
+}
+function lineText(s){
+ return [1,2,3].map(i=>streets[i]+' '+(s[i]?s[i]+'% pot':'check')).join(' → ')
+}
+const signedCash=n=>(n>=.005?'+':'')+money(Math.abs(n)<.005?0:n)
+function sessionReadout(log){
+ let sum=k=>log.reduce((n,r)=>n+r[k],0)
+ return '<div class=blindStats>'+[['Your EV',sum('ev')],['vs neutral',sum('gain')],['EV missed',sum('lost')]].map(([k,n])=>'<div><small>'+k+'</small><b>'+signedCash(n)+'</b></div>').join('')+'</div><details><summary>What these numbers mean</summary><p>Each hand starts the river with $100 in the pot. EV averages all legal opponent combos and responses for the actual profile. Earlier chips are sunk. Neutral picks the action with the highest average EV across the four presets, equally weighted. The difference shows your gain or loss against that strategy. EV missed compares your play with the best listed plan for the hidden player. Showdown results vary with luck.</p></details>'
+}
+function matchHistory(log,done){
+ let attacks=log.filter(r=>r.attacked),shown=log.filter(r=>r.showdown&&r.sizes[3])
+ let metric=(label,n,d)=>'<p class=track>'+label+' <b>'+n+' / '+d+'</b></p>'
+ return '<h2>Opponent notes</h2>'+[1,2,3].map(i=>metric(streets[i]+' bets',log.filter(r=>r.sizes[i]).length,log.length)).join('')+metric('Folds vs your bets or raises',attacks.filter(r=>r.responseName==='They folded').length,attacks.length)+metric('Raises vs your aggression',attacks.filter(r=>r.responseName.startsWith('They raised')).length,attacks.length)+metric('High-card bets seen at showdown',shown.filter(r=>r.bluff).length,shown.length)+'<p>Completed hands only. Shown hands are a selective sample. A few checks or bluffs can be misleading.</p><h2>Hand history</h2>'+(!log.length?'<p>Your first hand will appear here.</p>':'')+log.map((r,i)=>'<details><summary>#'+(i+1)+' · '+r.label+' · '+signedCash(r.gain)+' vs neutral</summary><p>'+r.hero.join(' ')+' on '+r.board.join(' ')+'</p><p>'+lineText(r.sizes)+'</p><p>'+r.responseName+' '+r.shown.join(' ')+' · Result '+signedCash(r.profit)+'</p><p>Your read · '+(profiles[r.read]?.[0]||'Unsure')+' · '+r.confidence+' confidence</p><p>Your EV '+money(r.ev)+' · Missed '+money(r.lost)+'</p>'+(done?'<p>Neutral · '+r.base+' ('+money(r.baseEV)+')<br>Best · '+r.best+' ('+money(r.bestEV)+')</p>':'')+'</details>').reverse().join('')
+}
+function openMatch(){
+ if(!matchData)return startMatch()
+ stopCalc();cancelSearch();blindMode=true;sizing=profileMode=reading=drill=training=false
+ $('lab').classList.add('reading');$('streetBar').innerHTML=$('positions').innerHTML=''
+ for(let id of ['explore','drills','predict','readBtn','profileBtn','evBtn','blindBtn'])$(id).className=id==='blindBtn'?'active':''
+ let m=matchData,h=m.card,log=m.log,r=log.at(-1),n=log.length+(m.review?0:1),last=n===matchLength
+ $('score').textContent=log.length+' / '+matchLength+' hands'
+ $('intro').textContent='One hidden opponent for 12 river hands. Observe their bets, update your read and choose how to play. Each session uses one of the four original profiles. Your custom edits stay separate.'
+ let html='<div class=cap>Hand '+n+' of 12 · Button vs cutoff</div>'
+ if(m.done){
+ let miss=log.reduce((a,b)=>b.lost>a.lost?b:a),correct=log.filter(v=>v.read===m.id).length
+ html='<div class=cap>Session review</div><h2>Your opponent was '+profiles[m.id][0].toLowerCase()+'</h2><p>'+profiles[m.id][1]+'</p><p>This profile bets top pair '+profiles[m.id][3][1]+'% of the time and bluffs unpaired missed draws '+profiles[m.id][3][5]+'% of the time. '+['Look for spots to fold marginal bluff catchers against big bets.','Compare thin value bets with checking when weaker pairs can call.','Check your pot odds before folding a bluff catcher against frequent bets.','Compare betting for value after a check with folding to rare strong bets.'][m.id]+'</p><p>Final read · '+(profiles[r.read]?.[0]||'Unsure')+' · '+(r.read===m.id?'Correct':'Different from the profile')+'. You identified the player on '+correct+' of 12 decisions.</p>'+sessionReadout(log)+'<h2>Review your play</h2><p>Average EV missed per hand was '+money(log.slice(0,6).reduce((s,v)=>s+v.lost,0)/6)+' in the first six hands and '+money(log.slice(6).reduce((s,v)=>s+v.lost,0)/6)+' in the last six. The deals differ, so this is a rough comparison.</p>'+(miss.lost>.005?'<p>Biggest opportunity · Hand '+(log.indexOf(miss)+1)+'. '+miss.best+' would have earned '+money(miss.lost)+' more in expectation than '+miss.label+'.</p>':'<p>You chose a highest-EV plan on every hand.</p>')+'<p>Open any hand in the history to compare your action with the neutral and best lines.</p><button class=primary onclick="startMatch()">New hidden opponent</button>'
+ }else{
+ html+='<h2>'+(h.bet?'They bet $'+h.bet+' into $100':'They check a $100 pot')+'</h2><p>They opened, you called. Earlier bets were called and checks went check-check.</p><p>'+lineText(h.sizes)+'</p><div class=felt><small>Your hand</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$300 effective at the start of the river</p></div>'
+ if(m.review){
+ html+='<div id=handFeedback><h2>'+r.label+'</h2><p>'+r.responseName+(r.showdown?' · They held '+r.shown.join(' '):'')+'</p><p>Actual result <b>'+signedCash(r.profit)+'</b> · Expected profit <b>'+signedCash(r.ev)+'</b></p><p>'+signedCash(r.gain)+' vs neutral · '+money(r.lost)+' EV missed</p><p>'+(r.lost<.005?'You chose a best listed plan.':r.gain>0?'You beat the neutral strategy. Another line earned more.':'Review how often this opponent calls or bluffs before your next decision.')+'</p><button class=primary id=nextBlind>'+(last?'Reveal opponent and review':'Next hand →')+'</button></div>'
+ }else{
+ html+='<label for=readGuess>Your current read</label><select id=readGuess onchange="matchData.read=+this.value;saveMatch()">'+['Unsure',...profiles.map(p=>p[0])].map((n,i)=>'<option value="'+(i-1)+'" '+(m.read===i-1?'selected':'')+'>'+n+'</option>').join('')+'</select><label for=certainty>Confidence</label><select id=certainty onchange="matchData.confidence=this.value;saveMatch()">'+['Low','Medium','High'].map(v=>'<option '+(v===m.confidence?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+ if(m.pending!==null)html+='<p>You chose $'+m.pending+' total. Plan your response if they raise to $'+raised(h.bet,m.pending,h.stack)+'.</p><div class=row><button onclick="playMatch('+m.pending+',false)">Call a raise</button><button onclick="playMatch('+m.pending+',true)">Fold to a raise</button><button onclick="matchData.pending=null;saveMatch();openMatch()">Change size</button></div>'
+ else html+='<h2>Your action</h2><div class=row>'+evChoices(h).map(([n,x])=>'<button onclick="playMatch('+x+')">'+n+'</button>').join('')+'</div><p>Choose an action to submit. For smaller bets or raises, you’ll also plan how to respond to a raise.</p>'
+ }
+ }
+ $('reading').innerHTML='<div class="grid evGrid"><article>'+html+'</article><article>'+(!m.done?'<h2>Session EV</h2>'+sessionReadout(log):'')+matchHistory(log,m.done)+'</article></div><p>'+(storeOk?'Progress saved in this browser.':'Progress available in this session only.')+'</p>'
+ if($('nextBlind'))$('nextBlind').onclick=()=>{if(last){m.done=true;saveMatch()}else matchDeal();openMatch();$('reading').scrollIntoView()}
+}
+function leaveBlind(){blindMode=false;$('blindBtn').className=''}
+
 function openLab(){
  $('lesson').hidden=$('practice').hidden=true;$('lab').hidden=false
  renderTabs();$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.id==='labTab'))
- if(sizing){if(evHand.choices)showEV();else prepareEV(evHand);}else if(profileMode)profileGame();else if(reading)beginRead(who);else paint();window.scrollTo(0,0)
+ if(blindMode)openMatch();else if(sizing){if(evHand.choices)showEV();else prepareEV(evHand);}else if(profileMode)profileGame();else if(reading)beginRead(who);else paint();window.scrollTo(0,0)
 }
 function rangePreset(list){
  selected=new Set(list);focus=list[0]||'AA';paint()
@@ -946,6 +1087,7 @@ function picker(i){
  return '<select aria-label="'+(i<2?'Hero ':i<7?'Board ':'Extra blocker ')+(i+1)+'" '+(drill||training?'disabled':'')+' onchange="changeCard('+i+',this.value)">'+(i===7?'<option value="">None</option>':'')+deck.map(c=>'<option '+(c===known[i]?'selected':known.some((x,j)=>visible(j)&&x===c)?'disabled':'')+'>'+c+'</option>').join('')+'</select>'
 }
 function paint(){
+ leaveBlind()
  sizing=false;$('evBtn').className=''
  profileMode=false;$('profileBtn').className=''
  reading=false;$('lab').classList.remove('reading');$('readBtn').className='';$('reading').innerHTML='';$('positions').innerHTML='';if(!drill&&!training)seatButtons()
