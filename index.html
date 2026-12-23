@@ -6,21 +6,21 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}#matrix{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}#matrix button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}#matrix .su{background:#e1eee9}#matrix .pair{background:#f5e5c2}#matrix [aria-pressed=true]{background:#10634f;color:white}#matrix button:hover{border-color:#e09923}#matrix span{display:block;font-size:.86em;opacity:.76}#matrix .cut span{color:#a33d16;font-weight:bold;opacity:1}#matrix .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
-@media(max-width:880px){#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}#matrix{gap:2px}#matrix button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
+#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}#matrix{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}#matrix button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}#matrix .su{background:#e1eee9}#matrix .pair{background:#f5e5c2}#matrix [aria-pressed=true]{background:#10634f;color:white}#matrix button:hover{border-color:#e09923}#matrix span{display:block;font-size:.86em;opacity:.76}#matrix .cut span{color:#a33d16;font-weight:bold;opacity:1}#matrix .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+@media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}#matrix{gap:2px}#matrix button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
-<div class=cap>River • Heads-up Hold’em</div><h1>Range & blockers</h1>
-<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button></div>
+<div class=cap>All streets • Heads-up Hold’em</div><h1>Range & blockers</h1>
+<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button></div>
 <p id=intro></p>
-<div class=grid><article><h2>Opponent’s range</h2>
+<div class=row id=streetBar></div><div class=grid id=labGrid><article><h2>Opponent’s range</h2>
 <div class=row id=presets></div>
 <div id=matrix></div>
 <p>Pairs on the diagonal · Suited above · Offsuit below. <span id=legend>Numbers show live combos. Gold or rust means at least one combo is blocked.</span></p>
 <div id=focusHand></div>
 </article>
 <article><h2 id=spotTitle>Known cards</h2><div id=pickers class=picker></div>
-<div id=challenge></div><div id=results aria-live=polite></div>
+<div id=timeline></div><div id=challenge></div><div id=results aria-live=polite></div>
 <div id=breakdown></div></article></div></section><section id=lesson></section><section id=practice hidden><div class=row><span class=cap id=stage></span><button onclick="learn(mode)">Review lesson</button></div><h1 id=heading></h1>
 <div class=grid><section><div class=felt id=table></div><div class=note id=promptText></div></section>
 <article><h2>Your calculation</h2><form id=quiz></form><div id=result hidden></div></article></div>
@@ -174,16 +174,17 @@ function strength(cards){
 const initial=['K♠','Q♥','K♥','8♦','5♣','3♠','2♦',''],sample=['AA','KK','88','QJs']
 let known=initial.slice(),selected=new Set(sample),focus='QJs',drill=false,reveal=false,round=0,hits=0,bet=50
 function analyze(){
+ const active=known.map((x,i)=>visible(i)?x:"")
  const board=known.slice(2,7),hero=strength(known.slice(0,7))
  let raw=0,live=0,w=0,ties=0,before=0,share=0,summary=[],out={}
  for(const [key,list] of groups){
- let legal=list.filter(c=>!c.some(v=>known.slice(0,7).includes(v))),left=legal.filter(c=>!c.includes(known[7]))
+ let legal=list.filter(c=>!c.some(v=>active.slice(0,7).includes(v))),left=legal.filter(c=>!c.includes(known[7]))
  out[key]=left
  if(!selected.has(key))continue
  raw+=list.length;live+=left.length;before+=legal.length
  let wins=0,split=0
  for(let c of legal){
- let v=strength([...board,...c]),y=hero>v?1:hero===v?.5:0
+ if(street!==3||training)continue;let v=strength([...board,...c]),y=hero>v?1:hero===v?.5:0
  share+=y
  if(c.includes(known[7]))continue
  wins+=+(y===1);split+=+(y===.5)
@@ -192,6 +193,134 @@ function analyze(){
  summary.push({key,wins,split,left})
  }
  return {raw,live,w,ties,before,base:share/before,eq:(w+ties/2)/live,summary,out}
+}
+
+
+const streets=['Preflop','Flop','Turn','River'],sizes=[0,3,4,5]
+let street=0,training=false,worker,cache=new Map(),trial=0,correct=0
+function visible(i){return i<2+sizes[street]||i===7}
+function changeCard(i,c){
+ let j=known.indexOf(c)
+ if(j>=0&&j!==i&&!visible(j))known[j]=known[i]||pick(deck.filter(x=>!known.includes(x)))
+ known[i]=c;paint()
+}
+function sampleBoard(){
+ const pool=deck.filter(x=>!known.includes(x)||known.slice(2,7).includes(x))
+ for(let j=2+sizes[street];j<=6;j++){
+ let card=pick(pool.filter(x=>!known.slice(2,j).includes(x)))
+ known[j]=card
+ }
+}
+function evaluateRange({hero,board,dead,range}){
+ let legal=range.filter(c=>!c.some(v=>hero.includes(v)||board.includes(v)||v===dead))
+ let count=legal.length,missing=5-board.length,exact=missing<=1||(missing===2&&count<=36)
+ if(!count)return {count}
+ let pool=deck.filter(c=>!hero.includes(c)&&!board.includes(c)&&c!==dead)
+ let wins=0,ties=0,total=0,ways=Array(9).fill(0)
+ function compare(pair,end){
+ const h=strength([...hero,...end]),v=strength([...pair,...end])
+ total++
+ if(h>v){wins++;ways[Math.floor(h/15**5)]++}
+ if(h===v)ties++
+ }
+ if(exact){
+ for(let pair of legal){
+ if(!missing){compare(pair,board);continue}
+ let free=pool.filter(x=>!pair.includes(x))
+ for(let i=0;i<free.length;i++){
+ if(missing===1)compare(pair,[...board,free[i]])
+ else for(let j=i+1;j<free.length;j++)compare(pair,[...board,free[i],free[j]])
+ }
+ }
+ }else{
+ let seed=876531
+ function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ for(let i=0;i<20000;i++){
+ let pair=legal[rand(count)],end=board.slice()
+ while(end.length<5){let x=pool[rand(pool.length)];if(!pair.includes(x)&&!end.includes(x))end.push(x)}
+ compare(pair,end)
+ }
+ }
+ return {count,exact,wins,ties,total,eq:(wins+ties/2)/total,ways}
+}
+function calculate(indices,done){
+ let range=[...selected].sort().flatMap(k=>groups.get(k))
+ let tasks=indices.map(i=>{
+ let board=known.slice(2,2+sizes[i]),hero=known.slice(0,2),dead=known[7]
+ let key=[...hero,...board,dead,...[...selected].sort()].join('|')
+ return {key,hero,board,dead,range}
+ })
+ let pending=tasks.filter(t=>!cache.has(t.key))
+ if(!pending.length)return done(tasks.map(t=>cache.get(t.key)))
+ const code='const ranks="AKQJT98765432",deck='+JSON.stringify(deck)+';'+strength.toString()+';'+evaluateRange.toString()+';onmessage=e=>postMessage(e.data.map(evaluateRange))'
+ let url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ worker=new Worker(url);URL.revokeObjectURL(url)
+ worker.onmessage=e=>{
+ pending.forEach((t,i)=>cache.set(t.key,e.data[i]))
+ worker.terminate();worker=null
+ done(tasks.map(t=>cache.get(t.key)))
+ if(cache.size>300)cache.clear()
+ }
+ worker.postMessage(pending)
+}
+const fmt=r=>r.count?(r.exact?'':'≈ ')+pct(r.eq):'—'
+function showPath(rows){
+ let html='<div class=cap>Equity by street</div>'
+ rows.forEach((r,i)=>{
+ let last=rows[i-1],delta=i&&last.count&&r.count?100*(r.eq-last.eq):null
+ html+='<div class=track><b>'+streets[i]+'</b><span>'+r.count+' combos</span><b>'+fmt(r)+'</b></div><div class=meter><div style="width:'+(r.count?r.eq*100:0)+'%"></div></div>'
+ if(delta!==null)html+='<small>'+(delta>0?'+':'')+delta.toFixed(2)+' percentage points</small>'
+ })
+ const r=rows.at(-1)
+ if(rows.some(x=>x.count&&!x.exact))html+='<p>≈ estimates use 20,000 simulated showdowns. Small changes may be sampling noise. Other values are exact.</p>'
+ if(r.count)html+='<p>'+r.wins.toLocaleString()+' wins + half of '+r.ties.toLocaleString()+' ties across '+r.total.toLocaleString()+' showdowns. Each street uses only cards known then.</p>'
+ return html
+}
+function explorePath(a){
+ $('timeline').innerHTML='Calculating equity…'
+ if(street<3){
+ $('results').innerHTML='<p><b>'+a.live+' of '+a.raw+' combos live</b> · '+(a.raw-a.live)+' blocked</p>'+(a.live?'':'Select a hand with available combos.')
+ $('breakdown').innerHTML=a.summary.map(({key,left})=>'<details><summary>'+key+' · '+left.length+'/'+groups.get(key).length+' live</summary>'+groups.get(key).map(c=>left.includes(c)?c.join(''):'<del class=bad>'+c.join('')+'</del>').join(' · ')+'</details>').join('')
+ }
+ if(!a.raw){$('timeline').innerHTML='';return}
+ calculate(streets.map((_,i)=>i).slice(0,street+1),rows=>$('timeline').innerHTML=showPath(rows))
+}
+function streetControls(){
+ $('streetBar').innerHTML=streets.map((s,i)=>'<button class="'+(i===street?'active':'')+'" onclick="street='+i+';paint()">'+s+'</button>').join('')+'<button onclick="sampleBoard();street=Math.min(3,street+1);paint()" '+(street===3?'disabled':'')+'>Deal '+(streets[street+1]||'complete')+'</button><button onclick="street=0;sampleBoard();paint()">New board</button>'
+}
+
+$('predict').onclick=()=>{if(!training){drill=false;training=true;trial=correct=0;prediction()}}
+function prediction(){
+ trial++;street=[1,2,2,3,3][trial-1]
+ let [h1,h2,r]=pick([['A♠','K♠',['QQ','JJ']],['Q♥','Q♣',['AKs','AKo']],['J♦','T♦',['AA','KK']],['A♣','Q♥',['AKs','TT','99']],['8♠','8♦',['AQs','KQs','KJs']]])
+ known=[h1,h2,'','','','','','']
+ for(let i=2;i<=6;i++)known[i]=pick(deck.filter(x=>!known.includes(x)))
+ selected=new Set(r);focus=r[0]
+ paint()
+}
+function askPrediction(){
+ const from=street-1,add=known.slice(2+sizes[from],2+sizes[street])
+ $('score').textContent=correct+' correct · '+trial+'/5'
+ $('intro').textContent='Predict the new equity before revealing the result. Think about which hands improve, which combos disappear and how many chances remain to catch up.'
+ $('spotTitle').textContent=streets[from]+' → '+streets[street]
+ $('challenge').innerHTML='<div class=felt><small>New on the '+streets[street]+'</small><h2>'+add.join('  ')+'</h2><p id=startEq>Calculating…</p></div><div id=prediction></div>'
+ calculate([from,street],([a,b])=>{
+ $('startEq').textContent='Before · '+fmt(a)+' vs '+[...selected].join(', ')+' ('+a.count+' combos)'
+ $('prediction').innerHTML='<form id=forecast><label for=estimate>New equity (%)</label><input id=estimate type=number min=0 max=100 step=any required><p>Within 5 percentage points earns a point.</p><details><summary>Think it through</summary>Count the pairs and draws each side makes. A new card matching an opponent’s pocket pair removes combinations but gives the remaining ones three of a kind or better.</details><button class=primary>Check prediction</button></form>'
+ $('forecast').onsubmit=ev=>{
+ ev.preventDefault()
+ let guess=+$('estimate').value,ok=Math.abs(guess-100*b.eq)<=5+1e-9
+ if(ok)correct++
+ $('score').textContent=correct+' correct · '+trial+'/5'
+ let delta=(b.eq-a.eq)*100
+ let made=['high card','one pair','two pair','three of a kind','a straight','a flush','a full house','four of a kind','a straight flush']
+ let category=c=>made[Math.floor(strength([...c,...known.slice(2,2+sizes[street])])/15**5)]
+ let hand=category(known.slice(0,2)),opp={}
+ for(let k of selected)for(let c of groups.get(k))if(!c.some(x=>known.slice(0,2+sizes[street]).includes(x))){let name=category(c);opp[name]=(opp[name]||0)+1}
+ $('prediction').innerHTML='<h2>'+(ok?'Within range':'Your guess was '+guess+'%')+'</h2><p>'+fmt(a)+' → <b>'+fmt(b)+'</b> ('+(delta>0?'+':'')+delta.toFixed(2)+' points).</p><p>You now have '+hand+'. Of '+b.count+' live opponent combos, '+Object.entries(opp).map(([k,n])=>n+' have '+k).join(' and ')+'. The new cards removed '+(a.count-b.count)+' combos.</p><p>'+b.wins+' wins and '+b.ties+' ties in '+b.total+' possible showdowns. '+(street===3?'No cards remain.':(street===1?'Two cards remain.':'One card remains.')+(b.wins?' Your most common winning hand at showdown is '+made[b.ways.indexOf(Math.max(...b.ways))]+'.':''))+'</p><button id=more class=primary>'+(trial===5?'Score '+correct+'/5 · Play again':'Next prediction →')+'</button>'
+ $('more').onclick=()=>{if(trial===5)trial=correct=0;prediction();$('spotTitle').scrollIntoView({block:'center'})}
+ }
+ })
 }
 
 const labButton='<button onclick="openLab()" id="labTab">♠ Range grid</button>'
@@ -203,8 +332,8 @@ function openLab(){
 function rangePreset(list){
  selected=new Set(list);focus=list[0]||'AA';paint()
 }
-$('explore').onclick=()=>{drill=false;paint()}
-$('drills').onclick=()=>{if(!drill){drill=true;round=hits=0;newSpot()}}
+$('explore').onclick=()=>{drill=training=false;paint()}
+$('drills').onclick=()=>{if(!drill){training=false;street=3;drill=true;round=hits=0;newSpot()}}
 function newSpot(){
  reveal=false;round++
  let old=known.join()+[...selected].join()
@@ -218,22 +347,24 @@ function newSpot(){
  focus='AA';paint()
 }
 function picker(i){
- return '<select aria-label="'+(i<2?'Hero ':i<7?'Board ':'Extra blocker ')+(i+1)+'" '+(drill?'disabled':'')+' onchange="known['+i+']=this.value;paint()">'+(i===7?'<option value="">None</option>':'')+deck.map(c=>'<option '+(c===known[i]?'selected':known.includes(c)?'disabled':'')+'>'+c+'</option>').join('')+'</select>'
+ return '<select aria-label="'+(i<2?'Hero ':i<7?'Board ':'Extra blocker ')+(i+1)+'" '+(drill||training?'disabled':'')+' onchange="changeCard('+i+',this.value)">'+(i===7?'<option value="">None</option>':'')+deck.map(c=>'<option '+(c===known[i]?'selected':known.some((x,j)=>visible(j)&&x===c)?'disabled':'')+'>'+c+'</option>').join('')+'</select>'
 }
 function paint(){
+ if(worker){worker.terminate();worker=null}
+ $('timeline').innerHTML=$('streetBar').innerHTML='';$('predict').className=training?'active':'';if(!training&&!drill)streetControls();
  const a=analyze(),hide=drill&&!reveal
- $('explore').className=drill?'':'active';$('drills').className=drill?'active':''
- $('score').textContent=drill?hits+' correct · '+round+' / 5':'River lab'
- $('intro').textContent=drill?'Predict the counts before revealing the grid. All value hands beat your pair of kings. All QJ hands are bluffs. Each legal combo is equally likely.':'Tap hands to build a range. Try A♠ as an extra dead card, then Q♠. Which removes a hand you beat? A dead card is known to be unavailable. Every legal combo has equal weight.'
- $('presets').innerHTML=drill?'<b>'+[...selected].join(' · ')+'</b>':''
- if(!drill)for(const [label,list] of Object.entries({'Example':sample,'QQ+, AK':['AA','KK','QQ','AKs','AKo'],'All pairs':[...groups.keys()].filter(k=>k.length===2),'All hands':[...groups.keys()],'Clear':[]})){
- let btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(label==='Example')known=initial.slice();rangePreset(list)};$('presets').append(btn)
+ $('explore').className=drill||training?'':'active';$('drills').className=drill?'active':''
+ $('score').textContent=drill?hits+' correct · '+round+' / 5':'Range lab'
+ $('intro').textContent=drill?'Predict the counts before revealing the grid. All value hands beat your pair of kings. All QJ hands are bluffs. Each legal combo is equally likely.':'Select opponent hands, then deal a street or switch between streets to replay the same board. Change any visible card to compare outcomes. An extra dead card is unavailable throughout. Each legal combo has equal weight.'
+ $('presets').innerHTML=drill||training?'<b>'+[...selected].join(' · ')+'</b>':''
+ if(!drill&&!training)for(const [label,list] of Object.entries({'Example':sample,'QQ+, AK':['AA','KK','QQ','AKs','AKo'],'All pairs':[...groups.keys()].filter(k=>k.length===2),'All hands':[...groups.keys()],'Clear':[]})){
+ let btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{if(label==='Example'){known=initial.slice();street=3};rangePreset(list)};$('presets').append(btn)
  }
  $('matrix').innerHTML=''
  for(let [k,list] of groups){
  let b=document.createElement('button'),n=a.out[k].length
  b.className=(k.length===2?'pair':k.endsWith('s')?'su':'')+(!hide&&n<list.length?' cut':'')
- b.setAttribute('aria-pressed',selected.has(k));b.disabled=drill
+ b.setAttribute('aria-pressed',selected.has(k));b.disabled=drill||training
  b.innerHTML=k+'<span>'+(hide?'·':n)+'</span>'
  b.onclick=()=>{focus=k;if(selected.has(k))selected.delete(k);else selected.add(k);paint();$('matrix').children[[...groups.keys()].indexOf(k)].focus({preventScroll:true})}
  $('matrix').append(b)
@@ -241,9 +372,10 @@ function paint(){
  $('legend').hidden=hide
  $('focusHand').innerHTML=hide?'':'<b>'+focus+' · '+a.out[focus].length+' of '+groups.get(focus).length+' available</b><p>'+groups.get(focus).map(c=>a.out[focus].includes(c)?c.join(''):'<del class=bad>'+c.join('')+'</del>').join(' &nbsp; ')+'</p>'
  $('spotTitle').textContent=drill?'Challenge '+round+' of 5':'Known cards'
- $('pickers').innerHTML=[['Your hand',[0,1]],['Board',[2,3,4,5,6]],['Extra dead card',[7]]].map(([l,idx])=>'<div><label>'+l+'</label>'+idx.map(picker).join('')+'</div>').join('')
+ $('pickers').innerHTML=[['Your hand',[0,1]],['Board',[2,3,4,5,6].filter(visible)],['Extra dead card',training?[]:[7]]].filter(x=>x[1].length).map(([l,idx])=>'<div><label>'+l+'</label>'+idx.map(picker).join('')+'</div>').join('')
  $('challenge').innerHTML=''
  $('results').innerHTML='';$('breakdown').innerHTML=''
+ if(training)return askPrediction();if(!drill){explorePath(a);if(street!==3)return}
  if(hide){
  $('challenge').innerHTML='<p>Pot $100 before a $'+bet+' all-in. You face '+[...selected].join(', ')+'. Remove your cards, the board and any extra dead card.</p><form id=guess>'+['Value combos','Bluff combos','Your equity (%)'].map((l,i)=>'<label for=g'+i+'>'+l+'</label><input type=number min=0 required step='+(i===2?'any':'1')+' id=g'+i+'>').join('')+'<label for=act>Decision</label><select required id=act><option value="">Choose</option><option>Call</option><option>Fold</option></select><details><summary>Hint</summary>Pairs have n × (n − 1) ÷ 2 combinations. Count matching suits for QJs. For QJo subtract matching suits from all Q × J possibilities. Divide bluffs by all live combos and compare with the call divided by the final pot.</details><button class=primary>Reveal the grid</button></form>'
  $('guess').onsubmit=ev=>{
