@@ -6,7 +6,7 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+#adjust{background:#f0f5ee;padding:12px;margin:12px 0;border-radius:12px}#adjust input{width:100%;accent-color:#12604e;display:block;padding:0;margin:4px 0}#adjust output{float:right;color:#11664e}#adjust p,#bestReport p{font-size:13px}#adjust label{display:block;margin:8px 0}#bestReport:not(:empty){background:#f8f4e8;border-radius:12px;margin:12px 0;padding:12px}#bestReport .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
 @media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
@@ -417,10 +417,147 @@ function response(h,r,i,x){
 
 const mixSizes=[[.25,.5,.25],[.48,.34,.18],[.14,.32,.54],[.65,.27,.08]]
 const raiseMix=[[.48,.24,.025,.01,0,.06],[.34,.2,.08,.025,.005,.1],[.72,.55,.26,.13,.09,.4],[.2,.08,.01,0,0,.018]]
+
+const defaultsEV=profiles.map((p,i)=>[1,2,3].map(s=>{
+ let c=evRate(i,2,.25)
+ return [p[3][1],p[3][4],100*c*(1-raiseMix[i][2]),100*c*raiseMix[i][2]]
+}))
+let tunes=structuredClone(defaultsEV),savedEV=true
+try{
+ let a=JSON.parse(localStorage.getItem('river-actions-1'))
+ if(Array.isArray(a)&&a.length===4&&a.every(row=>row.length===3&&row.every(v=>v.length===4&&v.every(x=>Number.isFinite(x)&&x>0&&x<100)&&v[2]+v[3]<100)))tunes=a
+}catch{savedEV=false}
+function shiftedEV(p,a,b){
+ if(a===b)return p
+ let m=b*(100-a)/(a*(100-b))
+ return p*m/(1-p+p*m)
+}
+function leadEV(i,k,s){
+ let j=k>=4?1:0
+ return shiftedEV(profiles[i][3][k]/100,defaultsEV[i][s-1][j],tunes[i][s-1][j])
+}
+function actionEV(i,t,b,x,p,s,st){
+ if(x===b)return [1,0]
+ let base=evRate(i,t,(x-b)/(p+2*x)),raise=x>=s?0:raiseMix[i][t]*(b?.55:1)
+ let d=defaultsEV[i][st-1],v=tunes[i][st-1]
+ let f=(1-base)*(100-v[2]-v[3])/(100-d[2]-d[3]),c=base*(1-raise)*v[2]/d[2],r=base*raise*v[3]/d[3]
+ return [(c+r)/(f+c+r),r/(f+c+r)]
+}
+function reweight(h){
+ for(let r of h.rows){
+ r.weights=profiles.map((p,i)=>{
+ let w=p[2][r.j]/100
+ for(let s=1;s<=h.st;s++){
+ let f=leadEV(i,r.kinds[s-1],s)
+ w*=h.bets[s]?f:1-f
+ let prev=h.responses?.[s]
+ if(prev){
+ let tier=stateOf(r.pair,h.board.slice(0,sizes[s]))%6
+ let [keep,raise]=actionEV(i,tier,prev.b,prev.x,prev.p,prev.s,s)
+ w*=prev.up?raise:keep-raise
+ }
+ }
+ return w
+ })
+ }
+ aggregateEV(h)
+}
+function reprice(h){
+ reweight(h)
+ h.values=profiles.map((p,i)=>h.choices.map(([name,x])=>netEV(h,i,x).ev))
+ h.best=h.values.map(v=>v.indexOf(Math.max(...v)))
+}
+function searchLines(h,i){
+ let best={ev:-Infinity},tested=0
+ for(let [label,x] of h.choices){
+ let live=x>=0&&x<h.stack
+ for(let turn=0;turn<(live&&h.st===1?6:1);turn++)
+ for(let river=0;river<(live&&h.st<=2?6:1);river++)
+ for(let fold=0;fold<(live?2:1);fold++){
+ let line=[x,turn,river,fold],ev=netEV(h,i,x,line.slice(1)).ev
+ tested++
+ if(ev>best.ev+1e-8)best={line,ev}
+ }
+ }
+ return {...best,tested}
+}
+let planJob=null,tuneTimer=null,editStreet=1,keepEditor=false
+function cancelSearch(){
+ if(planJob)planJob.terminate()
+ planJob=null;clearTimeout(tuneTimer)
+}
+function bestReport(h,i){
+ if(h.choice===undefined)return
+ let box=$('bestReport')
+ box.textContent='Comparing lines…'
+ let settings=JSON.stringify(tunes[i])
+ h.favorites??={}
+ h.baseline??={}
+ function display(base,custom){
+ if(!box.isConnected)return
+ function render(a){
+ let [x,t,r,f]=a.line
+ let line=[h.choices.find(c=>c[1]===x)[0]]
+ if(x>=0&&x<h.stack){
+ if(h.st===1)line.push('Turn · '+plans[t])
+ if(h.st<3)line.push('River · '+plans[r])
+ if(x>h.bet||h.st<3)line.push(f?'Fold to raises':'Call raises')
+ }
+ return '<b>'+money(a.ev)+'</b><br>'+line.join('<br>')
+ }
+ let gap=custom.ev-custom.oldEV
+ box.innerHTML='<h2>Highest EV line</h2><p>'+profiles[i][0]+' · '+custom.tested+' listed plans, same hand</p><div class=twoPlans><div><small>Original profile</small><p>'+render(base)+'</p></div><div><small>Current profile</small><p>'+render(custom)+'</p></div></div><p>'+(gap>.005?'Switching from the original line earns '+money(gap)+' more against the edited player.':'The original line stays within a cent of the best line.')+'</p><button onclick="evHand.lines='+JSON.stringify([base.line,custom.line])+';compareLines();$(\'lineEditor\').scrollIntoView()">Compare these two lines</button>'
+ }
+ if(h.favorites[i]?.key===settings)return display(h.baseline[i],h.favorites[i])
+ let constants={calls,drawCalls,profiles,mixSizes,raiseMix,defaultsEV,tunes}
+ let code=Object.entries(constants).map(([k,v])=>'let '+k+'='+JSON.stringify(v)+';').join('')+[evRate,leadEV,shiftedEV,actionEV,leadMix,leadAmount,raised,netEV,searchLines].map(f=>f.toString()).join(';')+
+ ';onmessage=({data:{h,i,base}})=>{h.memo=new Map();if(!base){let saved=tunes;tunes=defaultsEV;h.states[i]=h.original;base=searchLines(h,i);tunes=saved;h.states[i]=h.current;h.memo.clear()}let custom=searchLines(h,i);custom.oldEV=netEV(h,i,base.line[0],base.line.slice(1)).ev;postMessage({base,custom})}'
+ let url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ let job=planJob=new Worker(url);URL.revokeObjectURL(url)
+ job.onmessage=e=>{
+ if(job!==planJob)return
+ job.terminate();planJob=null
+ h.baseline[i]=e.data.base;h.favorites[i]={...e.data.custom,key:settings};display(h.baseline[i],h.favorites[i])
+ }
+ job.onerror=()=>{box.textContent='Could not calculate the full line comparison.'}
+ job.postMessage({h:{st:h.st,pot:h.pot,stack:h.stack,bet:h.bet,choices:h.choices,states:{[i]:h.states[i]},original:h.originalStates[i],current:h.states[i]},i,base:h.baseline[i]})
+}
+function renderTune(){
+ let i=evSeat,s=editStreet
+ let v=tunes[i][s-1]
+ $('adjust').innerHTML='<div class=cap>Edit '+profiles[i][0]+' · Action EV</div><div class=row>'+[1,2,3].map(n=>'<button class="'+(s===n?'active':'')+'" onclick="editStreet='+n+';keepEditor=true;showEV();keepEditor=false">'+streets[n]+'</button>').join('')+'</div><p>Reference hand · top pair, except bluffs with air. Call and raise face a half-pot bet with room to raise.</p>'+['Bet top pair','Bluff with air','Call','Raise'].map((l,j)=>'<label for=tune'+j+'>'+l+' <output id=valTune'+j+'></output></label><input id=tune'+j+' type=range min="0.1" max="99.9" step="0.1" oninput="setTune('+j+',+this.value)">').join('')+'<p id=foldTune></p><div class=row><button onclick="resetTuning(false)">Reset street</button><button onclick="resetTuning(true)">Reset profile</button></div><p id=saveTune></p><details><summary>How adjustments work</summary><p>Edits scale the relative odds of actions for every hand group on this street. Bluffs affect air and missed draws. Bets affect made hands and draws. Calls and raises share a budget, with the rest folding. A minimum 0.1% keeps rare observed actions possible. Strength, price and stack limits still matter. Past streets change the range reaching this decision.</p></details>'
+ syncTune()
+}
+function syncTune(){
+ let v=tunes[evSeat][editStreet-1]
+ v.forEach((n,j)=>{$('tune'+j).value=n;$('valTune'+j).textContent=n.toFixed(1)+'%'})
+ $('foldTune').textContent='Fold '+(100-v[2]-v[3]).toFixed(1)+'% against a half-pot bet.'
+ $('saveTune').textContent=savedEV?'Saved in this browser for Action EV.':'Changes last for this session.'
+}
+function setTune(j,n){
+ let v=tunes[evSeat][editStreet-1]
+ v[j]=j<2?n:Math.min(99.8,n)
+ if(j>=2&&v[2]+v[3]>99.9)v[5-j]=Math.max(.1,99.9-v[j])
+ commitTune()
+}
+function resetTuning(all){
+ if(all)tunes[evSeat]=structuredClone(defaultsEV[evSeat])
+ else tunes[evSeat][editStreet-1]=defaultsEV[evSeat][editStreet-1].slice()
+ commitTune()
+}
+function commitTune(){
+ try{localStorage.setItem('river-actions-1',JSON.stringify(tunes));savedEV=true}catch{savedEV=false}
+ syncTune();cancelSearch()
+ if($('bestReport'))$('bestReport').textContent='Updating…'
+ let h=evHand
+ h.recalc=true
+ tuneTimer=setTimeout(()=>{if(evHand===h&&sizing){if(document.querySelector('#adjust input:active')){tuneTimer=setTimeout(commitTune,130);return}keepEditor=true;showEV();keepEditor=false}},170)
+}
+
 const plans=['Check back · call bets','Bet ⅓ · call bets','Bet ¾ · call bets','Bet pot · fold to bets','Bet ⅔ · raise bets 2.5×','Check back · fold to bets']
 const standard=[0,0,false]
-function leadMix(i,k){
- let f=profiles[i][3][k]/100
+function leadMix(i,k,s){
+ let f=leadEV(i,k,s)
  return [1-f,...mixSizes[i].map(w=>w*f)]
 }
 function leadAmount(p,s,j){return Math.min(s,Math.round(p*[0,1/3,2/3,1][j]))}
@@ -484,7 +621,7 @@ function netEV(h,i,x,plan=standard){
  function future(j,p,s){
  if(!s||j===path.length)return o.won*p
  let code=path[j],k=Math.floor(code/6),t=code%6,mode=plan[h.st+j-1]
- let dist=leadMix(i,k),sum=0
+ let dist=leadMix(i,k,h.st+j+1),sum=0
  for(let z=0;z<4;z++){
  let b=leadAmount(p,s,z)
  if(b&&(mode===3||mode===5))continue
@@ -496,27 +633,26 @@ function netEV(h,i,x,plan=standard){
  function act(j,p,s,t,b,a){
  let stake=y=>future(j,p+2*y,s-y)-y*o.mass
  if(a===b)return stake(a)
- let keep=evRate(i,t,(a-b)/(p+2*a)),r=keep*rerate(i,t,b,a,s)
+ let [keep,r]=actionEV(i,t,b,a,p,s,h.st+j)
  return (1-keep)*o.mass*(p+b)+(keep-r)*stake(a)+(r?r*(plan[2]?-a*o.mass:stake(raised(b,a,s))):0)
  }
- let c=response(h,o,i,x)
- fold+=o.mass*(1-c);raise+=o.mass*c*rerate(i,o.tier,h.bet,x,h.stack);won+=o.won*c
+ let [c,rr]=actionEV(i,o.tier,h.bet,x,h.pot,h.stack,h.st)
+ fold+=o.mass*(1-c);raise+=o.mass*rr;won+=o.won*c
  value+=act(0,h.pot,h.stack,o.tier,h.bet,x)
  }
  let result={ev:value,fold,raise,eq:won/(1-fold)}
  h.memo.set(key,result);return result
 }
 function prepareEV(h){
- stopCalc();evHand=h
+ stopCalc();cancelSearch();evHand=h;editStreet=h.st
  function finish(data){
  h.rows.forEach((r,j)=>{
  let kind=Math.floor(strength(r.pair.concat(h.board))/15**5)
  r.tier=kind>=3?0:kind===2?1:r.kinds.at(-1)===1?2:r.kinds.at(-1)===2?5:kind===1?3:4
  Object.assign(r,data[j])
  })
- aggregateEV(h);h.choices=evChoices(h)
- h.values=profiles.map((p,i)=>h.choices.map(([name,x])=>netEV(h,i,x).ev))
- h.best=h.values.map(v=>v.indexOf(Math.max(...v)))
+ h.choices=evChoices(h)
+ let current=tunes;tunes=defaultsEV;reweight(h);h.originalStates=h.states;tunes=current;reprice(h)
  showEV()
  }
  if(h.st===3){
@@ -533,12 +669,13 @@ function prepareEV(h){
 }
 
 function continueEV(x,raisedBranch=false){
+ if(evHand.recalc){reprice(evHand);evHand.recalc=false}
  let h=evHand
  if(x<0||x>=h.stack||h.st===3)return
  evSeat=h.player
  let rows=h.rows.map(r=>({...r,weights:r.weights.map((w,i)=>{
- let f=rerate(i,r.tier,h.bet,x,h.stack)
- return w*response(h,r,i,x)*(raisedBranch?f:1-f)
+ let [c,rr]=actionEV(i,r.tier,h.bet,x,h.pot,h.stack,h.st)
+ return w*(raisedBranch?rr:c-rr)
  })}))
  let paid=raisedBranch?raised(h.bet,x,h.stack):x
  if(paid===h.stack)return
@@ -546,15 +683,16 @@ function continueEV(x,raisedBranch=false){
  let roll=Math.random()*rows.reduce((s,r)=>s+r.weights[evSeat],0)
  let villain=rows.find(r=>(roll-=r.weights[evSeat])<=0)||rows.filter(r=>r.weights[evSeat]>0).at(-1)
  let card=pick(deck.filter(c=>![...h.board,...h.hero,...villain.pair].includes(c)))
- let board=[...h.board,card],u=Math.random(),dist=leadMix(evSeat,classify(villain.pair,board))
+ let board=[...h.board,card],u=Math.random(),dist=leadMix(evSeat,classify(villain.pair,board),h.st+1)
  let ix=dist.findIndex(w=>(u-=w)<=0),bet=leadAmount(pot,stack,ix<0?3:ix)
  rows=rows.filter(r=>!r.pair.includes(card)).map(r=>{
  let k=classify(r.pair,board)
- return {...r,kinds:[...r.kinds,k],weights:r.weights.map((w,i)=>w*leadMix(i,k).reduce((s,v,j)=>s+(leadAmount(pot,stack,j)===bet?v:0),0))}
+ return {...r,kinds:[...r.kinds,k],weights:r.weights.map((w,i)=>w*leadMix(i,k,h.st+1).reduce((s,v,j)=>s+(leadAmount(pot,stack,j)===bet?v:0),0))}
  })
  let action=x===h.bet?(x?'Call $'+x:'Check back'):(h.bet?'Raise to $':'Bet $')+x+(raisedBranch?', they raise to $'+paid+', you call':', called')
  let history=h.line.concat(streets[h.st]+' · '+(h.bet?'They bet $'+h.bet:'They check')+' → '+action)
- prepareEV({st:h.st+1,hero:h.hero,board,rows,bet,stack,pot,line:history})
+ let bets=h.bets.slice();bets[h.st+1]=bet>0
+ prepareEV({st:h.st+1,hero:h.hero,board,rows,bet,stack,pot,line:history,bets,responses:{...h.responses,[h.st]:{x,b:h.bet,p:h.pot,s:h.stack,up:raisedBranch}}})
  $('reading').scrollIntoView()
 }
 function compareLines(){
@@ -586,6 +724,9 @@ function newEV(facing=Math.random()<.5,st=1){
  prepareEV(h)
 }
 function showEV(){
+ cancelSearch()
+ if(evHand?.recalc){reprice(evHand);evHand.recalc=false}
+ let anchor=keepEditor?$('adjust')?.getBoundingClientRect().top:null,focusId=keepEditor?document.activeElement?.id:null
  if(!evHand)return newEV(false)
  if(evHand.choices)stopCalc();sizing=true;profileMode=reading=drill=training=false
  $('lab').classList.add('reading');$('streetBar').innerHTML=$('positions').innerHTML=''
@@ -593,29 +734,39 @@ function showEV(){
  $('score').textContent=evRight+' / '+evPlayed+' best choices'
  const h=evHand,b=h.bet,done=h.choice!==undefined,line=h.line
  $('intro').textContent='Button vs cutoff · No rake. '+(h.st===3?'Scoring assumes you call a raise. Compare folding to it after answering.':'For scoring, check back or call on later streets and call raises. After answering, compare alternative lines through the river.')
- $('reading').innerHTML='<div class=row>'+[1,2,3].map(s=>'<button class="'+(s===h.st?'active':'')+'" onclick="newEV(Math.random()<.5,'+s+')">New '+streets[s].toLowerCase()+'</button>').join('')+'<button onclick="newEV(false,evHand.st)">Face a check</button><button onclick="newEV(true,evHand.st)">Face a bet</button></div><div class="grid evGrid"><article><div class=cap>' +streets[h.st]+' · $'+h.pot+' pot · $'+h.stack+' effective</div><h2>'+(b?'They bet $'+b+' into $'+h.pot:'They check to you')+'</h2><p>'+line.join(' → ')+'</p><div class=felt><small>Your cards</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$'+(h.pot+b)+' in pot · '+(b?'$'+b+' to call':h.st===3?'Free showdown available':'Check back for a free card')+'</p></div><div class=cap>Opponent</div><div class=row>'+profiles.map(([n],i)=>'<button class="'+(i===evSeat?'active':'')+'" onclick="evSeat='+i+';showEV()">'+n+'</button>').join('')+'</div><p>'+profiles[evSeat][1]+' '+['Folds many bluff catchers to large bets.','Pays off more often with weaker pairs.','Bluff catches more than the tight player.','Can call wider than their own betting range.'][evSeat]+'</p><div id=evPick></div><details><summary>Model and calling frequencies</summary><p>Illustrative profiles use the same opening bands as Player profiles. Each combo is weighted by its opening frequency and the likelihood of the observed bets and checks. The initial bet frequency is independent of size. Future bets use ⅓, ⅔ or full pot, capped at the stack. Among bets, this profile uses those sizes '+mixSizes[evSeat].map(pct).join(' / ')+'. Checks take the remaining probability after betting. One opponent raise per street is allowed, to 2.5× your amount or all-in if shorter.</p><p>Lead rates by hand group</p>'+profiles[evSeat][3].map((v,i)=>'<div>'+categories[i]+' · '+v+'%</div>').join('')+'<p>Raises are a fraction of continuing hands. Against a raise, multiply the listed raise rates by 0.55.</p><p>When calling costs 10% → 37.5% of the final pot, the selected player’s continuation rates are</p>'+[...calls[evSeat],drawCalls[evSeat]].map(([a,z],i)=>'<p>'+['Trips or better','Two pair','Top pair or overpair','Other pair','High card','Straight or flush draw'][i]+' · '+a+'% → '+z+'% · raises '+pct(raiseMix[evSeat][i])+'</p>').join('')+'<p>Rates change linearly between those prices and stay fixed beyond them. A raise shows your total contribution this street. Folding earns $0 from this decision forward.</p></details></article><article id=evReview></article></div>'
+ $('reading').innerHTML='<div class=row>'+[1,2,3].map(s=>'<button class="'+(s===h.st?'active':'')+'" onclick="newEV(Math.random()<.5,'+s+')">New '+streets[s].toLowerCase()+'</button>').join('')+'<button onclick="newEV(false,evHand.st)">Face a check</button><button onclick="newEV(true,evHand.st)">Face a bet</button></div><div class="grid evGrid"><article><div class=cap>' +streets[h.st]+' · $'+h.pot+' pot · $'+h.stack+' effective</div><h2>'+(b?'They bet $'+b+' into $'+h.pot:'They check to you')+'</h2><p>'+line.join(' → ')+'</p><div class=felt><small>Your cards</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$'+(h.pot+b)+' in pot · '+(b?'$'+b+' to call':h.st===3?'Free showdown available':'Check back for a free card')+'</p></div><div class=cap>Opponent</div><div class=row>'+profiles.map(([n],i)=>'<button class="'+(i===evSeat?'active':'')+'" onclick="evSeat='+i+';showEV()">'+n+'</button>').join('')+'</div><div id=adjust></div><div id=evPick></div><div id=bestReport></div><details><summary>Current model · '+streets[editStreet]+'</summary><p>Illustrative profiles use the same opening bands as Player profiles. Each combo is weighted by its opening frequency and the likelihood of the observed bets and checks. The initial bet frequency is independent of size. Future bets use ⅓, ⅔ or full pot, capped at the stack. Among bets, this profile uses those sizes '+mixSizes[evSeat].map(pct).join(' / ')+'. Checks take the remaining probability after betting. One opponent raise per street is allowed, to 2.5× your amount or all-in if shorter.</p><p>Lead rates by hand group</p>'+profiles[evSeat][3].map((v,i)=>'<div>'+categories[i]+' · '+pct(leadEV(evSeat,i,editStreet))+'</div>').join('')+'<p>When all-in, raises are unavailable. A raise shows your total contribution this street. Folding earns $0 from this decision forward.</p></details></article><article id=evReview></article></div>'
  if(!h.choices){
  $('evReview').innerHTML='<h2>Calculating equity…</h2><p>Evaluating legal runouts and betting branches through the river.</p>'
  return
  }
+ renderTune()
+ if(anchor!=null){window.scrollBy(0,$('adjust').getBoundingClientRect().top-anchor);if(focusId)$(focusId)?.focus({preventScroll:true})}
  if(!done){
  $('evPick').innerHTML='<h2>Your action</h2><div class=row>'+h.choices.map(([n],i)=>'<button onclick="gradeEV('+i+')">'+n+'</button>').join('')+'</div>'
+ $('evPick').insertAdjacentHTML('beforeend','<button class=primary onclick="freeCompare()">Explore best lines without scoring</button>')
  $('evReview').innerHTML='<h2>Think through the price</h2><p>'+(b?'Call $'+b+' to make a $'+(h.pot+2*b)+' pot. Before future betting, break-even equity is '+pct(b/(h.pot+2*b))+'.':'If you bet, which worse hands call? Which better hands fold?')+'</p><p>Choose your action to see each profile’s EV and equity when they continue.</p><details><summary>How EV works</summary><p>When they fold you win the pot including their current bet. Otherwise take your equity times the matched pot, subtract your investment and include future betting. Weight each outcome by its probability.</p><p>On every remaining street, the board changes their betting frequency. The model weighs checks and each bet size, then accounts for your future investments and the final pot.</p></details>'
  return
  }
- const original=h.values[h.player],loss=Math.max(...original)-original[h.choice]
- $('evPick').innerHTML='<h2>'+(loss<.005?'Best choice':money(loss)+' below best')+'</h2><p>Against '+profiles[h.player][0]+', you chose '+h.choices[h.choice][0]+' for '+money(original[h.choice])+'. Best listed action is '+h.choices[h.best[h.player]][0]+' for '+money(Math.max(...original))+'.</p>'
+ const original=h.graded,loss=Math.max(...original)-original[h.choice]
+ $('evPick').innerHTML='<h2>'+(loss<.005?'Best at submission':money(loss)+' below best')+'</h2><p>Against '+profiles[h.player][0]+', you chose '+h.choices[h.choice][0]+' for '+money(original[h.choice])+'. Best listed action at submission was '+h.choices[original.indexOf(Math.max(...original))][0]+' for '+money(Math.max(...original))+'.</p>'
+ if(h.unscored)$('evPick').innerHTML='<p>Unscored comparison. The practice branch starts with a '+(b?'call':'check')+'.</p>'
  let x=h.choices[h.choice][1],can=h.st<3&&x>=0&&x<h.stack
  $('evPick').innerHTML+=(can?'<button class=primary onclick="continueEV('+x+')">'+(x>b?'If called, deal the ':'Deal the ')+streets[h.st+1].toLowerCase()+' · $'+(h.pot+2*x)+' pot</button><p>Continue against '+profiles[h.player][0]+' with $'+(h.stack-x)+' left. '+(x>b?'This follows the call branch only.':'')+'</p>':'<p>'+(x<0?'You folded.':h.st===3?'Hand complete.':'All-in. No more betting decisions.')+'</p>')+'<button onclick="evSeat=pick([0,1,2,3]);newEV(Math.random()<.5,1);$(\'reading\').scrollIntoView()">Start another flop</button>'
  if(can&&x>b&&raised(b,x,h.stack)<h.stack&&netEV(h,h.player,x).raise>0)$('evPick').innerHTML+='<p><button onclick="continueEV('+x+',true)">Play their raise to $'+raised(b,x,h.stack)+' → you call</button></p>'
  let min=b?Math.min(h.stack,2*b):1
  $('evReview').innerHTML='<h2>EV and equity</h2><p>Green marks the highest listed EV. Below each dollar amount is your equity at showdown if the opponent continues. Tap a cell for the calculation.</p><table><thead><tr><th>Action</th>'+profiles.map(([n])=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+h.choices.map(([n,x],j)=>'<tr><th>'+n+'</th>'+profiles.map(([name],i)=>'<td><button aria-label="'+name+' '+n+' '+money(h.values[i][j])+'" class="'+(h.best[i]===j?'winner':'')+'" onclick="evSeat='+i+';evHand.inspect='+x+';showEV()">'+money(h.values[i][j])+'<br>'+(x<0?'—':pct(netEV(h,i,x).eq))+'</button></td>').join('')+'</tr>').join('')+'</tbody></table><div id=mathEv></div>'+(h.stack>b?'<label for=evSize>Try a custom '+(b?'raise to':'bet')+' ($)</label><input id=evSize type=range min="'+min+'" max="'+h.stack+'" value="'+Math.min(h.stack,Math.max(min,h.inspect>b?h.inspect:h.pot))+'" oninput="evHand.inspect=+this.value;explainEV()"><div id=customEV></div>':'')
  $('evReview').insertAdjacentHTML('beforeend','<section id=lineEditor></section>')
- explainEV();compareLines()
+ explainEV();compareLines();bestReport(h,evSeat)
+}
+function freeCompare(){
+ let h=evHand
+ if(h.recalc){reprice(h);h.recalc=false}
+ h.unscored=true;h.graded=h.values[evSeat].slice();h.player=evSeat;h.choice=h.bet?1:0;h.inspect=h.bet
+ showEV();$('bestReport').scrollIntoView({block:'nearest'})
 }
 function gradeEV(j){
- let h=evHand;if(h.choice!==undefined)return
- h.choice=j;h.player=evSeat;h.inspect=h.choices[j][1];evPlayed++
+ let h=evHand;if(h.choice!==undefined)return;if(h.recalc){reprice(h);h.recalc=false}
+ h.graded=h.values[evSeat].slice();h.choice=j;h.player=evSeat;h.inspect=h.choices[j][1];evPlayed++
  if(Math.max(...h.values[evSeat])-h.values[evSeat][j]<.005)evRight++
  showEV();$('evReview').scrollIntoView({block:'nearest'})
 }
