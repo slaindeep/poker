@@ -6,7 +6,7 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+#lineEditor{border-top:1px solid #ddd;margin-top:22px;padding-top:14px}#lineEditor .twoPlans{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lineEditor .twoPlans>div{min-width:0}#lineEditor select{width:100%;display:block;font:13px system-ui}#lineResults{margin-top:15px;text-align:center}#lineResults td{padding:8px 0}#lineResults .winner{background:#d5f3e4;color:#104638;font-weight:bold}#reading .evGrid{margin-top:15px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#evReview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}#evReview th{font-weight:600;overflow-wrap:anywhere}#evReview td{padding:2px 0}#evReview td button{width:100%;padding:11px 0;border:0;background:#eff3ef;font-size:13px}#evReview td button.winner{background:#12604e;color:white}#evReview td button:hover{outline:2px solid #ce951f}#evReview .track{display:flex;justify-content:space-between}#evSize{width:100%;accent-color:#12604e}#mathEv{margin:16px 0;background:#f6f5ef;padding:10px;border-radius:10px}@media(max-width:900px){#reading .evGrid{grid-template-columns:1fr}}@media(max-width:560px){#evReview table,#evReview td button{font-size:clamp(8px,2.45vw,12px)}}#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
 @media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
@@ -414,20 +414,23 @@ function response(h,r,i,x){
  if(x===h.bet)return 1
  return evRate(i,r.tier,(x-h.bet)/(h.pot+2*x))
 }
-function netEV(h,i,x){
- const b=h.bet,pot=h.pot+b
- if(x<0)return {ev:0}
- let weight=0,called=0,won=0,extra=0
- for(let r of h.rows){
- let w=r.weights[i],c=response(h,r,i,x)
- weight+=w;called+=w*c;won+=w*c*r.win;extra+=w*c*r.future[i]
- }
- let fold=1-called/weight,eq=won/called,next=nextBet(h,x),adjust=extra/called*next,gain=eq*(h.pot+2*x)-x+adjust
- return {fold,eq,gain,adjust,next,ev:fold*pot+(1-fold)*gain}
+
+const mixSizes=[[.25,.5,.25],[.48,.34,.18],[.14,.32,.54],[.65,.27,.08]]
+const raiseMix=[[.48,.24,.025,.01,0,.06],[.34,.2,.08,.025,.005,.1],[.72,.55,.26,.13,.09,.4],[.2,.08,.01,0,0,.018]]
+const plans=['Check back · call bets','Bet ⅓ · call bets','Bet ¾ · call bets','Bet pot · fold to bets','Bet ⅔ · raise bets 2.5×','Check back · fold to bets']
+const standard=[0,0,false]
+function leadMix(i,k){
+ let f=profiles[i][3][k]/100
+ return [1-f,...mixSizes[i].map(w=>w*f)]
 }
-function nextBet(h,x){return h.st===3?0:Math.min(h.stack-x,Math.round((h.pot+2*x)/2))}
-// For a flop, average both orders of each turn/river pair. Only the first card affects next-street betting.
-function solveStreet({hero,board,pairs,rates}){
+function leadAmount(p,s,j){return Math.min(s,Math.round(p*[0,1/3,2/3,1][j]))}
+function raised(b,x,s){return Math.min(s,Math.max(x+x-b,Math.round(x*2.5)))}
+function rerate(i,t,b,x,s){return x<=b||x>=s?0:raiseMix[i][t]*(b?.55:1)}
+function stateOf(pair,board){
+ let k=classify(pair,board),kind=Math.floor(strength([...pair,...board])/15**5)
+ return k*6+(kind>=3?0:kind===2?1:k===1?2:k===2?5:kind===1?3:4)
+}
+function solveStreet({hero,board,pairs}){
  let pool=deck.filter(c=>!hero.includes(c)&&!board.includes(c)),ends=[]
  for(let i=0;i<pool.length;i++){
  if(board.length===4)ends.push([pool[i]])
@@ -435,17 +438,73 @@ function solveStreet({hero,board,pairs,rates}){
  }
  let heroValues=ends.map(end=>strength([...hero,...board,...end]))
  return pairs.map(pair=>{
- let tags={}
- for(let c of pool)if(!pair.includes(c))tags[c]=classify(pair,[...board,c])
- let total=0,won=0,ledger=[0,0,0,0,0,0]
+ let tags={},draws={},bins=new Map(),total=0,won=0
+ if(board.length===3)for(let c of pool)if(!pair.includes(c)){
+ tags[c]=stateOf(pair,[...board,c]);draws[c]=drawNow([...pair,...board,c])
+ }
  ends.forEach((end,j)=>{
  if(end.includes(pair[0])||end.includes(pair[1]))return
- let v=strength([...pair,...board,...end]),y=heroValues[j]===v?.5:heroValues[j]>v?1:0
- total++;won+=y
- for(let c of end)ledger[tags[c]]+=(2*y-1)/end.length
+ let full=board.concat(end),v=strength([...pair,...full]),y=heroValues[j]===v?.5:heroValues[j]>v?1:0
+ let kind=Math.floor(v/15**5),top=kind===1&&Math.floor(v/15**4)%15>=Math.max(...full.map(c=>14-ranks.indexOf(c[0])))
+ let made=kind>=3?0:kind===2?1:top?8:kind===1?21:28
+ for(let c of end){
+ let missed=board.length===3?draws[c]:drawNow([...pair,...board])
+ let river=made===28&&missed?34:made
+ let key=(board.length===3?(tags[c]+1)*36:0)+river
+ let bin=bins.get(key)
+ if(!bin){bin=[key,0,0];bins.set(key,bin)}
+ bin[1]++;bin[2]+=y;total++;won+=y
+ }
  })
- return {win:won/total,future:rates.map(a=>ledger.reduce((s,n,k)=>s+n*a[k]/100,0)/total)}
+ return {win:won/total,bins:[...bins.values()].map(([k,n,w])=>[k,n/total,w/total])}
  })
+}
+function aggregateEV(h){
+ h.states=profiles.map((p,i)=>{
+ let map=new Map(),weight=0
+ for(let r of h.rows){
+ let w=r.weights[i];weight+=w
+ for(let [code,n,y] of r.bins||[[0,1,r.win]]){
+ let id=code*6+r.tier,o=map.get(id)
+ if(!o){o={tier:r.tier,path:h.st===3?[]:h.st===2?[code]:[Math.floor(code/36)-1,code%36],mass:0,won:0};map.set(id,o)}
+ o.mass+=n*w;o.won+=y*w
+ }
+ }
+ return [...map.values()].map(o=>({...o,mass:o.mass/weight,won:o.won/weight}))
+ })
+ h.memo=new Map()
+}
+function netEV(h,i,x,plan=standard){
+ if(x<0)return {ev:0,fold:0,raise:0}
+ let key=[i,x,...plan].join('/')
+ if(h.memo.has(key))return h.memo.get(key)
+ let fold=0,raise=0,won=0,value=0
+ for(let o of h.states[i]){
+ const path=o.path
+ function future(j,p,s){
+ if(!s||j===path.length)return o.won*p
+ let code=path[j],k=Math.floor(code/6),t=code%6,mode=plan[h.st+j-1]
+ let dist=leadMix(i,k),sum=0
+ for(let z=0;z<4;z++){
+ let b=leadAmount(p,s,z)
+ if(b&&(mode===3||mode===5))continue
+ let amt=b?(mode===4?raised(0,b,s):b):Math.min(s,Math.round(p*[0,1/3,.75,1,2/3,0][mode]))
+ sum+=dist[z]*act(j+1,p,s,t,b,amt)
+ }
+ return sum
+ }
+ function act(j,p,s,t,b,a){
+ let stake=y=>future(j,p+2*y,s-y)-y*o.mass
+ if(a===b)return stake(a)
+ let keep=evRate(i,t,(a-b)/(p+2*a)),r=keep*rerate(i,t,b,a,s)
+ return (1-keep)*o.mass*(p+b)+(keep-r)*stake(a)+(r?r*(plan[2]?-a*o.mass:stake(raised(b,a,s))):0)
+ }
+ let c=response(h,o,i,x)
+ fold+=o.mass*(1-c);raise+=o.mass*c*rerate(i,o.tier,h.bet,x,h.stack);won+=o.won*c
+ value+=act(0,h.pot,h.stack,o.tier,h.bet,x)
+ }
+ let result={ev:value,fold,raise,eq:won/(1-fold)}
+ h.memo.set(key,result);return result
 }
 function prepareEV(h){
  stopCalc();evHand=h
@@ -455,41 +514,66 @@ function prepareEV(h){
  r.tier=kind>=3?0:kind===2?1:r.kinds.at(-1)===1?2:r.kinds.at(-1)===2?5:kind===1?3:4
  Object.assign(r,data[j])
  })
- h.choices=evChoices(h)
+ aggregateEV(h);h.choices=evChoices(h)
  h.values=profiles.map((p,i)=>h.choices.map(([name,x])=>netEV(h,i,x).ev))
  h.best=h.values.map(v=>v.indexOf(Math.max(...v)))
  showEV()
  }
  if(h.st===3){
  let v=strength(h.hero.concat(h.board))
- finish(h.rows.map(r=>{let rank=strength(r.pair.concat(h.board));return {win:v>rank?1:v===rank?.5:0,future:[0,0,0,0]}}))
+ finish(h.rows.map(r=>{let rank=strength(r.pair.concat(h.board));return {win:v>rank?1:v===rank?.5:0,bins:null}}))
  return
  }
  showEV()
- const code='const ranks="AKQJT98765432",suits="♠♥♦♣",deck='+JSON.stringify(deck)+';'+[strength,drawNow,classify,solveStreet].map(f=>f.toString()).join(';')+';onmessage=e=>postMessage(solveStreet(e.data))'
+ const code='const ranks="AKQJT98765432",suits="♠♥♦♣",deck='+JSON.stringify(deck)+';'+[strength,drawNow,classify,stateOf,solveStreet].map(f=>f.toString()).join(';')+';onmessage=e=>postMessage(solveStreet(e.data))'
  let url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
  let job=worker=new Worker(url);URL.revokeObjectURL(url)
  job.onmessage=e=>{if(worker!==job)return;stopCalc();finish(e.data)}
  job.postMessage({hero:h.hero,board:h.board,pairs:h.rows.map(r=>r.pair),rates:profiles.map(p=>p[3])})
 }
-function continueEV(x){
+
+function continueEV(x,raisedBranch=false){
  let h=evHand
  if(x<0||x>=h.stack||h.st===3)return
  evSeat=h.player
- let rows=h.rows.map(r=>({...r,weights:r.weights.map((w,i)=>w*response(h,r,i,x))}))
- // Sample a legal opponent conditional on continuing before drawing a card.
+ let rows=h.rows.map(r=>({...r,weights:r.weights.map((w,i)=>{
+ let f=rerate(i,r.tier,h.bet,x,h.stack)
+ return w*response(h,r,i,x)*(raisedBranch?f:1-f)
+ })}))
+ let paid=raisedBranch?raised(h.bet,x,h.stack):x
+ if(paid===h.stack)return
+ let pot=h.pot+2*paid,stack=h.stack-paid
  let roll=Math.random()*rows.reduce((s,r)=>s+r.weights[evSeat],0)
- let villain=rows.find(r=>(roll-=r.weights[evSeat])<=0)||rows.at(-1)
+ let villain=rows.find(r=>(roll-=r.weights[evSeat])<=0)||rows.filter(r=>r.weights[evSeat]>0).at(-1)
  let card=pick(deck.filter(c=>![...h.board,...h.hero,...villain.pair].includes(c)))
- let board=[...h.board,card],betting=Math.random()<profiles[evSeat][3][classify(villain.pair,board)]/100
+ let board=[...h.board,card],u=Math.random(),dist=leadMix(evSeat,classify(villain.pair,board))
+ let ix=dist.findIndex(w=>(u-=w)<=0),bet=leadAmount(pot,stack,ix<0?3:ix)
  rows=rows.filter(r=>!r.pair.includes(card)).map(r=>{
  let k=classify(r.pair,board)
- return {...r,kinds:[...r.kinds,k],weights:r.weights.map((w,i)=>w*(betting?profiles[i][3][k]:100-profiles[i][3][k])/100)}
+ return {...r,kinds:[...r.kinds,k],weights:r.weights.map((w,i)=>w*leadMix(i,k).reduce((s,v,j)=>s+(leadAmount(pot,stack,j)===bet?v:0),0))}
  })
- let action=x===h.bet?(x?'Call $'+x:'Check back'):(h.bet?'Raise to $':'Bet $')+x+', called'
- let history=h.line.concat(streets[h.st]+' · '+(h.bet?'They bet $'+h.bet:'They check')+' → '+action+' ('+pct(netEV(h,h.player,x).eq)+' equity)')
- prepareEV({st:h.st+1,hero:h.hero,board,rows,bet:betting?nextBet(h,x):0,stack:h.stack-x,pot:h.pot+2*x,line:history})
+ let action=x===h.bet?(x?'Call $'+x:'Check back'):(h.bet?'Raise to $':'Bet $')+x+(raisedBranch?', they raise to $'+paid+', you call':', called')
+ let history=h.line.concat(streets[h.st]+' · '+(h.bet?'They bet $'+h.bet:'They check')+' → '+action)
+ prepareEV({st:h.st+1,hero:h.hero,board,rows,bet,stack,pot,line:history})
  $('reading').scrollIntoView()
+}
+function compareLines(){
+ let h=evHand
+ if(!h.lines)h.lines=[[h.choices[h.choice][1],0,0,false],[h.choices.find(a=>a[1]>h.bet&&a[1]!==h.choices[h.choice][1])?.[1]??h.bet,2,2,true]]
+ let options=(list,v)=>list.map(([label,n])=>'<option value="'+n+'" '+(v===n?'selected':'')+'>'+label+'</option>').join('')
+ $('lineEditor').innerHTML='<h2>Compare lines</h2><p>Same cards and pot. Each plan applies whenever that street is reached. EV includes folds, calls, raises and all remaining cards.</p><div class=twoPlans>'+h.lines.map((a,i)=>'<div><b>Line '+(i?'B':'A')+'</b>'+['Now','Turn','River','Facing a raise'].map((label,j)=>{
+ if((j===1&&h.st>=2)||(j===2&&h.st===3))return ''
+ let opts=j===0?h.choices:j===3?[['Call',0],['Fold',1]]:plans.map((s,n)=>[s,n])
+ return '<label>'+label+'<select aria-label="Line '+(i?'B':'A')+' '+label+'" onchange="evHand.lines['+i+']['+j+']=+this.value;lineResults()">'+options(opts,+a[j])+'</select></label>'
+ }).join('')+'</div>').join('')+'</div><div id=lineResults></div><p>Later actions apply only while chips remain. Bet sizes are fractions of the pot. “Call bets” and “fold to bets” describe your response when they lead.</p>'
+ lineResults()
+}
+function lineResults(){
+ let h=evHand
+ $('lineResults').innerHTML='<table><thead><tr><th>Profile</th><th>Line A</th><th>Line B</th><th>B − A</th></tr></thead><tbody>'+profiles.map(([name],i)=>{
+ let [a,b]=h.lines.map(([x,...plan])=>netEV(h,i,x,plan).ev)
+ return '<tr><th>'+name+'</th><td class="'+(a>b?'winner':'')+'">'+money(a)+'</td><td class="'+(b>a?'winner':'')+'">'+money(b)+'</td><td>'+money(b-a)+'</td></tr>'
+ }).join('')+'</tbody></table>'
 }
 function newEV(facing=Math.random()<.5,st=1){
  const [hand,board]=pick([['K1J2','K0804122Q3'],['A2T3','A190507223'],['Q2J1','Q07031T263'],['T3T1','J0825032A1'],['A0Q0','K090426123'],['K2Q1','Q0805132T0'],['9070','Q0803142J3'],['A2J3','K120J06183'],['8381','K0804122Q3'],['A0J0','K090426120'],['A2A3','Q1805132T0'],['7051','K0804122Q3'],['A1K3','K0804122Q3'],['A3Q2','K0804122Q3']])
@@ -508,24 +592,26 @@ function showEV(){
  for(let id of ['explore','drills','predict','readBtn','profileBtn','evBtn'])$(id).className=id==='evBtn'?'active':''
  $('score').textContent=evRight+' / '+evPlayed+' best choices'
  const h=evHand,b=h.bet,done=h.choice!==undefined,line=h.line
- $('intro').textContent='Button vs cutoff · No rake. '+(h.st===3?'River decisions close the hand.':'EV assumes you call any half-pot bet on the next street, capped by the remaining stack, or check back. Any further cards check through. In practice you can choose a different action.')
- $('reading').innerHTML='<div class=row>'+[1,2,3].map(s=>'<button class="'+(s===h.st?'active':'')+'" onclick="newEV(Math.random()<.5,'+s+')">New '+streets[s].toLowerCase()+'</button>').join('')+'<button onclick="newEV(false,evHand.st)">Face a check</button><button onclick="newEV(true,evHand.st)">Face a bet</button></div><div class="grid evGrid"><article><div class=cap>' +streets[h.st]+' · $'+h.pot+' pot · $'+h.stack+' effective</div><h2>'+(b?'They bet $'+b+' into $'+h.pot:'They check to you')+'</h2><p>'+line.join(' → ')+'</p><div class=felt><small>Your cards</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$'+(h.pot+b)+' in pot · '+(b?'$'+b+' to call':h.st===3?'Free showdown available':'Check back for a free card')+'</p></div><div class=cap>Opponent</div><div class=row>'+profiles.map(([n],i)=>'<button class="'+(i===evSeat?'active':'')+'" onclick="evSeat='+i+';showEV()">'+n+'</button>').join('')+'</div><p>'+profiles[evSeat][1]+' '+['Folds many bluff catchers to large bets.','Pays off more often with weaker pairs.','Bluff catches more than the tight player.','Can call wider than their own betting range.'][evSeat]+'</p><div id=evPick></div><details><summary>Model and calling frequencies</summary><p>Illustrative profiles use the same opening bands as Player profiles. Each combo is weighted by its opening frequency and the likelihood of the observed bets and checks. The initial bet frequency is independent of size. Your opponent can only call or fold to your bet or raise.</p><p>When calling costs 10% → 37.5% of the final pot, the selected player’s call rates are</p>'+[...calls[evSeat],drawCalls[evSeat]].map(([a,z],i)=>'<p>'+['Trips or better','Two pair','Top pair or overpair','Other pair','High card','Straight or flush draw'][i]+' · '+a+'% → '+z+'%</p>').join('')+'<p>Rates change linearly between those prices and stay fixed beyond them. A raise shows your total contribution this street. Folding earns $0 from this decision forward.</p></details></article><article id=evReview></article></div>'
+ $('intro').textContent='Button vs cutoff · No rake. '+(h.st===3?'Scoring assumes you call a raise. Compare folding to it after answering.':'For scoring, check back or call on later streets and call raises. After answering, compare alternative lines through the river.')
+ $('reading').innerHTML='<div class=row>'+[1,2,3].map(s=>'<button class="'+(s===h.st?'active':'')+'" onclick="newEV(Math.random()<.5,'+s+')">New '+streets[s].toLowerCase()+'</button>').join('')+'<button onclick="newEV(false,evHand.st)">Face a check</button><button onclick="newEV(true,evHand.st)">Face a bet</button></div><div class="grid evGrid"><article><div class=cap>' +streets[h.st]+' · $'+h.pot+' pot · $'+h.stack+' effective</div><h2>'+(b?'They bet $'+b+' into $'+h.pot:'They check to you')+'</h2><p>'+line.join(' → ')+'</p><div class=felt><small>Your cards</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$'+(h.pot+b)+' in pot · '+(b?'$'+b+' to call':h.st===3?'Free showdown available':'Check back for a free card')+'</p></div><div class=cap>Opponent</div><div class=row>'+profiles.map(([n],i)=>'<button class="'+(i===evSeat?'active':'')+'" onclick="evSeat='+i+';showEV()">'+n+'</button>').join('')+'</div><p>'+profiles[evSeat][1]+' '+['Folds many bluff catchers to large bets.','Pays off more often with weaker pairs.','Bluff catches more than the tight player.','Can call wider than their own betting range.'][evSeat]+'</p><div id=evPick></div><details><summary>Model and calling frequencies</summary><p>Illustrative profiles use the same opening bands as Player profiles. Each combo is weighted by its opening frequency and the likelihood of the observed bets and checks. The initial bet frequency is independent of size. Future bets use ⅓, ⅔ or full pot, capped at the stack. Among bets, this profile uses those sizes '+mixSizes[evSeat].map(pct).join(' / ')+'. Checks take the remaining probability after betting. One opponent raise per street is allowed, to 2.5× your amount or all-in if shorter.</p><p>Lead rates by hand group</p>'+profiles[evSeat][3].map((v,i)=>'<div>'+categories[i]+' · '+v+'%</div>').join('')+'<p>Raises are a fraction of continuing hands. Against a raise, multiply the listed raise rates by 0.55.</p><p>When calling costs 10% → 37.5% of the final pot, the selected player’s continuation rates are</p>'+[...calls[evSeat],drawCalls[evSeat]].map(([a,z],i)=>'<p>'+['Trips or better','Two pair','Top pair or overpair','Other pair','High card','Straight or flush draw'][i]+' · '+a+'% → '+z+'% · raises '+pct(raiseMix[evSeat][i])+'</p>').join('')+'<p>Rates change linearly between those prices and stay fixed beyond them. A raise shows your total contribution this street. Folding earns $0 from this decision forward.</p></details></article><article id=evReview></article></div>'
  if(!h.choices){
- $('evReview').innerHTML='<h2>Calculating equity…</h2><p>Checking every legal runout and the next betting decision.</p>'
+ $('evReview').innerHTML='<h2>Calculating equity…</h2><p>Evaluating legal runouts and betting branches through the river.</p>'
  return
  }
  if(!done){
  $('evPick').innerHTML='<h2>Your action</h2><div class=row>'+h.choices.map(([n],i)=>'<button onclick="gradeEV('+i+')">'+n+'</button>').join('')+'</div>'
- $('evReview').innerHTML='<h2>Think through the price</h2><p>'+(b?'Call $'+b+' to make a $'+(h.pot+2*b)+' pot. Before future betting, break-even equity is '+pct(b/(h.pot+2*b))+'.':'If you bet, which worse hands call? Which better hands fold?')+'</p><p>Choose your action to see each profile’s EV and equity when called.</p><details><summary>How EV works</summary><p>When they fold you win the pot including their current bet. Otherwise take your equity times the matched pot, subtract your investment and include future betting. Weight each outcome by its probability.</p><p>Each possible next card changes the opponent’s betting frequency. If you call their next bet, that extra bet is gained on a win, lost on a loss and split evenly on a tie.</p></details>'
+ $('evReview').innerHTML='<h2>Think through the price</h2><p>'+(b?'Call $'+b+' to make a $'+(h.pot+2*b)+' pot. Before future betting, break-even equity is '+pct(b/(h.pot+2*b))+'.':'If you bet, which worse hands call? Which better hands fold?')+'</p><p>Choose your action to see each profile’s EV and equity when they continue.</p><details><summary>How EV works</summary><p>When they fold you win the pot including their current bet. Otherwise take your equity times the matched pot, subtract your investment and include future betting. Weight each outcome by its probability.</p><p>On every remaining street, the board changes their betting frequency. The model weighs checks and each bet size, then accounts for your future investments and the final pot.</p></details>'
  return
  }
  const original=h.values[h.player],loss=Math.max(...original)-original[h.choice]
  $('evPick').innerHTML='<h2>'+(loss<.005?'Best choice':money(loss)+' below best')+'</h2><p>Against '+profiles[h.player][0]+', you chose '+h.choices[h.choice][0]+' for '+money(original[h.choice])+'. Best listed action is '+h.choices[h.best[h.player]][0]+' for '+money(Math.max(...original))+'.</p>'
  let x=h.choices[h.choice][1],can=h.st<3&&x>=0&&x<h.stack
  $('evPick').innerHTML+=(can?'<button class=primary onclick="continueEV('+x+')">'+(x>b?'If called, deal the ':'Deal the ')+streets[h.st+1].toLowerCase()+' · $'+(h.pot+2*x)+' pot</button><p>Continue against '+profiles[h.player][0]+' with $'+(h.stack-x)+' left. '+(x>b?'This follows the call branch only.':'')+'</p>':'<p>'+(x<0?'You folded.':h.st===3?'Hand complete.':'All-in. No more betting decisions.')+'</p>')+'<button onclick="evSeat=pick([0,1,2,3]);newEV(Math.random()<.5,1);$(\'reading\').scrollIntoView()">Start another flop</button>'
+ if(can&&x>b&&raised(b,x,h.stack)<h.stack&&netEV(h,h.player,x).raise>0)$('evPick').innerHTML+='<p><button onclick="continueEV('+x+',true)">Play their raise to $'+raised(b,x,h.stack)+' → you call</button></p>'
  let min=b?Math.min(h.stack,2*b):1
  $('evReview').innerHTML='<h2>EV and equity</h2><p>Green marks the highest listed EV. Below each dollar amount is your equity at showdown if the opponent continues. Tap a cell for the calculation.</p><table><thead><tr><th>Action</th>'+profiles.map(([n])=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+h.choices.map(([n,x],j)=>'<tr><th>'+n+'</th>'+profiles.map(([name],i)=>'<td><button aria-label="'+name+' '+n+' '+money(h.values[i][j])+'" class="'+(h.best[i]===j?'winner':'')+'" onclick="evSeat='+i+';evHand.inspect='+x+';showEV()">'+money(h.values[i][j])+'<br>'+(x<0?'—':pct(netEV(h,i,x).eq))+'</button></td>').join('')+'</tr>').join('')+'</tbody></table><div id=mathEv></div>'+(h.stack>b?'<label for=evSize>Try a custom '+(b?'raise to':'bet')+' ($)</label><input id=evSize type=range min="'+min+'" max="'+h.stack+'" value="'+Math.min(h.stack,Math.max(min,h.inspect>b?h.inspect:h.pot))+'" oninput="evHand.inspect=+this.value;explainEV()"><div id=customEV></div>':'')
- explainEV()
+ $('evReview').insertAdjacentHTML('beforeend','<section id=lineEditor></section>')
+ explainEV();compareLines()
 }
 function gradeEV(j){
  let h=evHand;if(h.choice!==undefined)return
@@ -535,7 +621,7 @@ function gradeEV(j){
 }
 function explainEV(){
  let h=evHand,x=h.inspect,b=h.bet,r=netEV(h,evSeat,x),name=x<0?'Fold':x===b?(b?'Call':'Check'):(b?'Raise to $':'Bet $')+x
- let detail=x<0?'No additional chips invested.':(x>b?'They fold '+pct(r.fold)+' of the time, giving you $'+(h.pot+b)+'. When called, ':'At showdown, ')+'your share is '+pct(r.eq)+' × $'+(h.pot+2*x)+'. Subtract $'+x+' invested.'+(r.next?' A possible $'+r.next+' bet next street adds '+money(r.adjust)+' on average to the continuing branch.':'')+(x>b?' The continuing branch earns '+money(r.gain)+'.':'')
+ let detail=x<0?'No additional chips invested.':(x>b?'They fold '+pct(r.fold)+', call '+pct(1-r.fold-r.raise)+' and raise '+pct(r.raise)+'. When they continue, ':'Before any later betting, ')+'your showdown equity is '+pct(r.eq)+'. With no further betting the EV would be '+money(r.fold*(h.pot+b)+(1-r.fold)*(r.eq*(h.pot+2*x)-x))+'. The total below includes raises and future play.'
  $('mathEv').innerHTML='<h2>'+profiles[evSeat][0]+' · '+name+'</h2><p>'+detail+'</p><b>Expected profit · '+money(r.ev)+'</b>'
  if(!$('evSize'))return
  let size=+$('evSize').value
