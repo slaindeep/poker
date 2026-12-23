@@ -6,12 +6,12 @@
 </style>
 <header><span>♠ River School</span><small id=score></small></header>
 <main><nav id=tabs></nav><style>
-#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
+#lab .compare{display:block;width:100%;margin:5px 0}#lab.reading #labGrid,#lab:not(.reading) #reading{display:none}#reading .option{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:none;letter-spacing:0}#reading .option input{width:19px;height:19px;accent-color:#10634f}#reading details{margin:3px 0;font-size:12px}#reading input[type=number]{width:100%}#reading .grid{margin-top:10px}#reading .felt h2{font: bold clamp(18px,4vw,28px) Georgia}#lab #streetBar{margin:12px 0}#lab #streetBar button:disabled{opacity:.5}#timeline .track{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}#timeline .meter{background:#e2eee9;margin:4px 0}#timeline .meter div{background:#18755b}#lab .grid{grid-template-columns:1.55fr 1fr;gap:16px}#lab article{padding:16px;min-width:0}:is(#matrix,#readMatrix){display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0}:is(#matrix,#readMatrix) button{padding:4px 0;font-size:clamp(10px,1.1vw,14px);border-radius:5px;line-height:1.35;background:#f1f2ee;border:1px solid transparent;font-variant-numeric:tabular-nums}:is(#matrix,#readMatrix) .su{background:#e1eee9}:is(#matrix,#readMatrix) .pair{background:#f5e5c2}:is(#matrix,#readMatrix) [aria-pressed=true]{background:#10634f;color:white}:is(#matrix,#readMatrix) button:hover{border-color:#e09923}:is(#matrix,#readMatrix) span{display:block;font-size:.86em;opacity:.76}:is(#matrix,#readMatrix) .cut span{color:#a33d16;font-weight:bold;opacity:1}:is(#matrix,#readMatrix) .cut[aria-pressed=true] span{color:#ffdb8c}#lab select{font:bold 16px system-ui;padding:7px 1px;background:white;border-radius:6px;border:1px solid #bdd1c8;max-width:100%}#lab .felt{padding:15px;margin:12px 0}#lab .row{flex-wrap:wrap;justify-content:start;gap:5px}#lab .row button{width:auto;padding:8px}#lab p,#lab summary{font-size:14px}#lab input{width:100%}#breakdown{max-height:290px;overflow:auto}#breakdown details{margin:6px 0;padding:5px;border-bottom:1px solid #eee}#lab .stats b{font-size:18px}#lab .stats{padding-top:10px}#lab .meter{margin:9px 0}#lab .cap{margin-top:8px}#lab .felt p{margin:6px 0}#lab .picker{display:flex;gap:10px;flex-wrap:wrap}#lab .picker label{margin:4px 0}#lab .picker>div{max-width:100%}#lab h2{margin:5px 0}
 @media(max-width:880px){#labGrid article:last-child{grid-row:1}#lab .grid{grid-template-columns:1fr}#lab article{padding:10px}:is(#matrix,#readMatrix){gap:2px}:is(#matrix,#readMatrix) button{font-size:clamp(8px,2.6vw,13px);padding:6px 0;letter-spacing:-.3px}#lab .picker{gap:5px}#lab select{font-size:14px}}
 </style>
 <section id=lab hidden>
 <div class=cap>All streets • Heads-up Hold’em</div><h1>Range & blockers</h1>
-<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button><button id=readBtn onclick="beginRead(3)">Read a range</button></div>
+<div class=row><button id=explore>Explore</button><button id=drills>Practice blockers</button><button id=predict>Predict equity</button><button id=readBtn onclick="beginRead(3)">Read a range</button><button id=profileBtn onclick="profileGame()">Player profiles</button></div>
 <p id=intro></p>
 <div id=reading></div><div id=positions></div><div class=row id=streetBar></div><div class=grid id=labGrid><article><h2>Opponent’s range</h2>
 <div class=row id=presets></div>
@@ -358,7 +358,100 @@ function classify(pair,board){
  return 4
 }
 function stopCalc(){if(worker){worker.terminate();worker=null}}
+
+const profiles=[
+ ['Tight','Opens fewer marginal hands. Bets strong pairs often and rarely fires with air.',[100,76,36,12,2],[96,68,39,10,3,7]],
+ ['Loose','Plays more starting hands and bets weaker pairs for value.',[100,98,92,82,47],[90,81,63,48,18,29]],
+ ['Aggressive','Frequently bets draws and follows through on missed draws.',[100,91,80,65,28],[98,83,91,44,38,76]],
+ ['Passive','Often checks back one pair. A large bet usually means strength.',[99,92,74,50,18],[93,24,13,3,1,2]]
+]
+let profileMode=false,op=0,spot,attempts=0,earned=0
+function freshSpot(forceStreet){
+ let [hand,board]=pick([['K1J2','K0804122Q3'],['A2T3','A190507223'],['Q2J1','Q07031T263'],['T3T1','J0825032A1'],['A0Q0','K090426123'],['K2Q1','Q0805132T0'],['9020','Q0803142J3'],['A2J3','K120J06183']])
+ let perm=pick(['♠♥♦♣','♥♦♣♠','♦♣♠♥','♣♠♥♦'])
+ let decode=s=>s.match(/../g).map(c=>c[0]+perm[c[1]])
+ let st=forceStreet||pick([1,2,3,3])
+ spot={hero:decode(hand),board:decode(board).slice(0,sizes[st]),st,bet:pick([35,50,65,75,100,125,150]),bets:[true,Math.random()<.7,Math.random()<.5,true],answers:null}
+ spot.bets[st]=true
+ buildWeights()
+}
+function buildWeights(){
+ let {hero,board,st,bets}=spot
+ let rows=[]
+ bands.forEach((band,j)=>band.forEach(key=>groups.get(key).forEach(pair=>{
+ if(pair.some(c=>hero.includes(c)||board.includes(c)))return
+ let kinds=[]
+ for(let i=1;i<=st;i++)kinds.push(classify(pair,board.slice(0,sizes[i])))
+ let weights=profiles.map(p=>kinds.reduce((v,k,i)=>v*(bets[i+1]?p[3][k]:100-p[3][k])/100,p[2][j]/100))
+ rows.push({pair,key,kinds,j,weights})
+ })))
+ spot.rows=rows
+}
+function profileGame(reset=false,st){
+ stopCalc();profileMode=true;reading=training=drill=false
+ if(!spot&&!reset){
+ spot={hero:['K♥','J♦'],board:['K♠','8♠','4♥','2♦','Q♣'],st:3,bets:[true,true,true,true],bet:75,answers:null}
+ buildWeights()
+ }else if(!spot||reset)freshSpot(st)
+ $('lab').classList.add('reading');$('streetBar').innerHTML=$('positions').innerHTML=''
+ for(let id of ['explore','drills','predict','readBtn','profileBtn'])$(id).className=id==='profileBtn'?'active':''
+ $('intro').textContent='The button opens and you defend the big blind. You check each street. Use the player’s frequencies to estimate your equity when they shove. These are illustrative tendencies, not population data.'
+ $('score').textContent=earned+' / '+(attempts*2)+' points'
+ let {st:s,board,hero,bets,bet}=spot,p=profiles[op]
+ let line=['BTN opens · You call']
+ for(let i=1;i<s;i++)line.push(streets[i]+' · '+(bets[i]?'They bet, you call':'They check back'))
+ $('reading').innerHTML='<div class=row>'+profiles.map(([n],i)=>'<button class="'+(op===i?'active':'')+'" onclick="op='+i+';profileGame()">'+n+'</button>').join('')+'</div><p><b>'+p[0]+'</b> · '+p[1]+'</p><div class=row>'+[1,2,3].map(i=>'<button onclick="profileGame(true,'+i+')">New '+streets[i].toLowerCase()+'</button>').join('')+'</div><div class=grid style="margin-top:14px"><article><div class=cap>'+streets[s]+' · $100 before their bet</div><h2>Call $'+bet+' or fold?</h2><p>'+line.join(' → ')+'</p><div class=felt><small>Your cards</small><h2>'+hero.join(' ')+'</h2><small>Board</small><h2>'+board.join(' ')+'</h2><p>You check. They shove $'+bet+'.</p></div><form id=profForm><label for=profEq>Your equity (%)</label><input type=number min=0 max=100 step=any id=profEq required><label for=profAct>Decision</label><select required id=profAct><option value="">Choose</option><option>Call</option><option>Fold</option></select><details><summary>How to estimate</summary>Count a combo played half the time as 0.5. Divide your weighted wins plus half your weighted ties by all weighted combos. With cards to come, include draws. Compare with $'+bet+' ÷ $'+(100+2*bet)+'.</details><button id=profSubmit class=primary>Check decision</button></form><div id=profResult aria-live=polite></div></article><article><h2>Weighted range</h2><div id=liveCount></div><p>Each cell shows effective combos. Tap a hand to see its frequencies. Darker cells mean higher average weight per available combo.</p><div id=readMatrix></div><p id=inspect></p><div id=mix></div><details><summary>How the weights work</summary><p>Multiply the chance of opening by the chance of each observed action. A check uses 100% minus the bet rate. We use the same rates for bets and shoves. Hands outside these five bands never open.</p>'+bands.map((b,i)=>'<p><b>'+bandNames[i]+' · '+p[2][i]+'%</b><br>'+b.join(' ')+'</p>').join('')+'<p>Strong made hands take priority over draws. Draws include four to a flush or straight. Missed draws are unpaired river hands that had a turn draw.</p></details></article></div>'
+ weightedGrid()
+ if(spot.answers){reviewProfiles();return}
+ $('profForm').onsubmit=e=>{
+ e.preventDefault()
+ spot.guess=+$('profEq').value;spot.decision=$('profAct').value;spot.played=op
+ $('profForm').querySelectorAll('input,button,select').forEach(x=>x.disabled=true)
+ $('profResult').innerHTML='<p>Checking all possible showdowns…</p>'
+ let tasks=spot.rows.map(r=>({hero,board,range:[r.pair],dead:''}))
+ runTasks(tasks,results=>{
+ spot.answers=profiles.map((_,i)=>{
+ let w=0,sum=0
+ results.forEach((r,j)=>{let wt=spot.rows[j].weights[i];w+=wt;sum+=wt*r.eq})
+ let eq=sum/w,ev=eq*(100+2*bet)-bet
+ return {w,eq,ev,action:ev>=0?'Call':'Fold'}
+ })
+ let ans=spot.answers[op]
+ attempts++;earned+=Number(ans.action===spot.decision)+Number(Math.abs(ans.eq*100-spot.guess)<=5)
+ $('score').textContent=earned+' / '+(2*attempts)+' points'
+ reviewProfiles();$('profResult').scrollIntoView({block:'nearest'})
+ })
+ }
+}
+function weightedGrid(){
+ let {rows,bets}=spot,p=profiles[op],sum=rows.reduce((a,r)=>a+r.weights[op],0)
+ $('liveCount').textContent=rows.length+' legal → '+sum.toFixed(2)+' effective combos'
+ let fmtWeight=x=>x<.005?'&lt;0.01':+x.toFixed(2)
+ const inspect=sub=>{
+ $('inspect').innerHTML='<b>'+sub[0].key+' · weight per combo</b>'+sub.map(r=>'<br>'+r.pair.join('')+' · '+p[2][r.j]+'% open'+r.kinds.map((k,j)=>' × '+(bets[j+1]?p[3][k]:100-p[3][k])+'% '+(bets[j+1]?'bet':'check')).join('')+' = '+(100*r.weights[op]).toFixed(3)+'%').join('')
+ }
+ for(let [k] of groups){
+ let sub=rows.filter(r=>r.key===k),w=sub.reduce((v,r)=>v+r.weights[op],0)
+ let b=document.createElement('button');b.disabled=!sub.length;b.setAttribute('aria-pressed',!!sub.length)
+ b.innerHTML=k+'<span>'+(sub.length?(w<.05?'&lt;.1':+w.toFixed(1)):'–')+'</span>'
+ if(sub.length){b.style.background='hsl(164 53% '+(39-23*w/sub.length)+'%)';b.onclick=()=>inspect(sub)}
+ $('readMatrix').append(b)
+ }
+ inspect(rows.filter(r=>r.key==='AA'))
+ $('mix').innerHTML='<h2>Final bet mix</h2>'+categories.map((n,k)=>{
+ let w=rows.reduce((a,r)=>a+(r.kinds.at(-1)===k?r.weights[op]:0),0)
+ return w?'<p>'+n+' · bets '+p[3][k]+'%<br><b>'+fmtWeight(w)+' effective combos · '+pct(w/sum)+'</b> of range</p>':''
+ }).join('')
+}
+function reviewProfiles(){
+ $('profForm').hidden=true
+ let {answers,bet,played,guess,decision}=spot,a=answers[op],original=answers[played]
+ let share=i=>spot.rows.reduce((s,r)=>s+(r.kinds.at(-1)===i?r.weights[op]:0),0)/a.w
+ $('profResult').innerHTML='<p>Against '+profiles[played][0]+' you chose '+decision+' at '+guess+'%. '+(decision===original.action?'Correct decision.':'Best move was '+original.action+'.')+' '+(Math.abs(original.eq*100-guess)<=5?'Equity within 5 points.':'Equity was '+pct(original.eq)+'.')+'</p><h2>'+profiles[op][0]+' · '+a.action+'</h2><p>Risk $'+bet+' for a final $'+(100+2*bet)+'. You need <b>'+pct(bet/(100+2*bet))+'</b> equity.</p><p>Exact equity is '+pct(a.eq)+'. Your share of the pot is '+money(a.eq*(100+2*bet))+'. Subtract the call for <b>'+money(a.ev)+' EV</b> versus folding.</p><p>Two pair or better makes up '+pct(share(0))+' of this player’s shoving range. '+(spot.st===3?'Unpaired missed draws account for '+pct(share(5))+'.':'Draws account for '+pct(share(2))+'.')+'</p><h2>Same cards, different player</h2>'+answers.map((v,i)=>'<button class="compare '+(op===i?'active':'')+'" onclick="op='+i+';profileGame()">'+profiles[i][0]+' · '+pct(v.eq)+' · '+v.action+' ('+money(v.ev)+')</button>').join('')+'<p>Switch profiles to compare the share of draws, bluffs and strong hands. The pot odds stay fixed.</p><button class=primary onclick="op=pick([0,1,2,3]);profileGame(true);$(\'reading\').scrollIntoView()">Next opponent →</button>'
+}
+
 function beginRead(i){
+ profileMode=false;$('profileBtn').className=''
  stopCalc();reading=true;training=drill=false;who=i;stepNo=0;lineHistory=[];pointsRead=0
  styleRead=pick([0,1])
  let [h,flop,turn,river]=pick([['K1J2','K08041','22','Q3'],['A2T3','A19050','72','23'],['Q2J1','Q07031','T2','63'],['T3T1','J08250','32','A1'],['A0Q0','K09042','61','23'],['K2Q1','Q08051','32','T0']])
@@ -436,7 +529,7 @@ const labButton='<button onclick="openLab()" id="labTab">♠ Range grid</button>
 function openLab(){
  $('lesson').hidden=$('practice').hidden=true;$('lab').hidden=false
  renderTabs();$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.id==='labTab'))
- if(reading)beginRead(who);else paint();window.scrollTo(0,0)
+ if(profileMode)profileGame();else if(reading)beginRead(who);else paint();window.scrollTo(0,0)
 }
 function rangePreset(list){
  selected=new Set(list);focus=list[0]||'AA';paint()
@@ -459,6 +552,7 @@ function picker(i){
  return '<select aria-label="'+(i<2?'Hero ':i<7?'Board ':'Extra blocker ')+(i+1)+'" '+(drill||training?'disabled':'')+' onchange="changeCard('+i+',this.value)">'+(i===7?'<option value="">None</option>':'')+deck.map(c=>'<option '+(c===known[i]?'selected':known.some((x,j)=>visible(j)&&x===c)?'disabled':'')+'>'+c+'</option>').join('')+'</select>'
 }
 function paint(){
+ profileMode=false;$('profileBtn').className=''
  reading=false;$('lab').classList.remove('reading');$('readBtn').className='';$('reading').innerHTML='';$('positions').innerHTML='';if(!drill&&!training)seatButtons()
  if(worker){worker.terminate();worker=null}
  $('timeline').innerHTML=$('streetBar').innerHTML='';$('predict').className=training?'active':'';if(!training&&!drill)streetControls();
