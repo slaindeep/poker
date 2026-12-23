@@ -634,7 +634,7 @@ function netEV(h,i,x,plan=standard){
  let stake=y=>future(j,p+2*y,s-y)-y*o.mass
  if(a===b)return stake(a)
  let [keep,r]=actionEV(i,t,b,a,p,s,h.st+j)
- return (1-keep)*o.mass*(p+b)+(keep-r)*stake(a)+(r?r*(plan[2]?-a*o.mass:stake(raised(b,a,s))):0)
+ return (1-keep)*o.mass*(p+b)+(keep-r)*stake(a)+(r?r*((j===0&&plan.length>3?plan[3]:plan[2])?-a*o.mass:stake(raised(b,a,s))):0)
  }
  let [c,rr]=actionEV(i,o.tier,h.bet,x,h.pot,h.stack,h.st)
  fold+=o.mass*(1-c);raise+=o.mass*rr;won+=o.won*c
@@ -643,8 +643,8 @@ function netEV(h,i,x,plan=standard){
  let result={ev:value,fold,raise,eq:won/(1-fold)}
  h.memo.set(key,result);return result
 }
-function prepareEV(h){
- stopCalc();cancelSearch();evHand=h;editStreet=h.st
+function prepareEV(h,blindReady){
+ stopCalc();cancelSearch();if(!blindReady){evHand=h;editStreet=h.st}
  function finish(data){
  h.rows.forEach((r,j)=>{
  let kind=Math.floor(strength(r.pair.concat(h.board))/15**5)
@@ -652,6 +652,7 @@ function prepareEV(h){
  Object.assign(r,data[j])
  })
  h.choices=evChoices(h)
+ if(blindReady){fixedProfiles(()=>reweight(h));blindReady();return}
  let current=tunes;tunes=defaultsEV;reweight(h);h.originalStates=h.states;tunes=current;reprice(h)
  showEV()
  }
@@ -660,7 +661,7 @@ function prepareEV(h){
  finish(h.rows.map(r=>{let rank=strength(r.pair.concat(h.board));return {win:v>rank?1:v===rank?.5:0,bins:null}}))
  return
  }
- showEV()
+ if(!blindReady)showEV()
  const code='const ranks="AKQJT98765432",suits="♠♥♦♣",deck='+JSON.stringify(deck)+';'+[strength,drawNow,classify,stateOf,solveStreet].map(f=>f.toString()).join(';')+';onmessage=e=>postMessage(solveStreet(e.data))'
  let url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
  let job=worker=new Worker(url);URL.revokeObjectURL(url)
@@ -925,7 +926,7 @@ function drawRead(list){
 const labButton='<button onclick="openLab()" id="labTab">♠ Range grid</button>'
 
 let blindMode=false,matchData=null,storeOk=true
-const matchKey='river-school-hidden-v1',matchLength=12
+const matchKey='river-school-hidden-v2',matchLength=12
 try{
  let m=JSON.parse(localStorage.getItem(matchKey))
  function safeRecord(v){
@@ -941,98 +942,155 @@ function fixedProfiles(fn){
  let saved=tunes
  try{tunes=defaultsEV;return fn()}finally{tunes=saved}
 }
+
+let matchCalc=null
+function dealLive(h){
+ let c=pick(deck.filter(x=>!h.hero.includes(x)&&!h.villain.includes(x)&&!h.board.includes(x)))
+ h.board.push(c)
+}
+function observeLive(h){
+ let k=classify(h.villain,h.board),mix=fixedProfiles(()=>leadMix(matchData.id,k,h.st)),u=Math.random()
+ let j=mix.findIndex(p=>(u-=p)<=0)
+ h.bet=leadAmount(h.pot,h.stack,j<0?3:j)
+ h.bets[h.st]=h.bet>0
+ h.sizes[h.st]=h.bet
+ h.excluded=h.excluded.filter(key=>!h.board.some(c=>key.includes(c)))
+ h.carry=h.excluded.slice()
+ matchCalc=null
+}
 function matchDeal(){
  let m=matchData
- let h={hero:[],board:[],st:3,stack:300,pot:100,bets:[false,false,false,false]}
- const bag=deck.slice()
- function take(){return bag.splice(Math.floor(Math.random()*bag.length),1)[0]}
+ let h={hero:[],board:[],st:1,stack:300,pot:100,bets:[false],sizes:[0],moves:[],responses:{},excluded:[]}
+ let bag=deck.slice(),take=()=>bag.splice(Math.floor(Math.random()*bag.length),1)[0]
  do{
  let a=take(),b=take()
  if(a[1]===b[1]||a[0]===b[0]||[a,b].every(c=>ranks.indexOf(c[0])<7)){h.hero=[a,b];break}
  bag.push(a,b)
  }while(true)
- while(h.board.length<5){
- let c=take()
- if(!h.board.some(v=>v[0]===c[0]))h.board.push(c)
- }
- buildWeights(h)
- let total=h.rows.reduce((v,r)=>v+profiles[m.id][2][r.j],0)
- let u=Math.random()*total
- let villain=h.rows.find(r=>(u-=profiles[m.id][2][r.j])<=0)||h.rows.at(-1)
- h.villain=villain.pair
- h.sizes=[0]
- for(let s=1;s<=3;s++){
- let freq=profiles[m.id][3][villain.kinds[s-1]]/100
- h.bets[s]=Math.random()<freq
- let f=Math.random(),mix=mixSizes[m.id]
- h.sizes[s]=h.bets[s]?[33,67,100][f<mix[0]?0:f<mix[0]+mix[1]?1:2]:0
- }
- h.bet=h.sizes[3];delete h.rows
- m.card=h;m.pending=null;m.review=false;saveMatch()
+ let choices=bands.flatMap((list,j)=>list.flatMap(key=>groups.get(key).filter(pair=>!pair.some(c=>h.hero.includes(c))).map(pair=>({pair,w:profiles[m.id][2][j]}))))
+ let u=Math.random()*choices.reduce((s,r)=>s+r.w,0)
+ h.villain=(choices.find(r=>(u-=r.w)<=0)||choices.at(-1)).pair
+ while(h.board.length<3)dealLive(h)
+ observeLive(h)
+ m.card=h;m.pending=null;m.review=m.pause=false;saveMatch()
 }
 function startMatch(){
  matchData={id:pick([0,1,2,3]),log:[],read:-1,confidence:'Low'}
  matchDeal();openMatch()
 }
-function matchValues(h){
- return fixedProfiles(()=>{
- buildWeights(h)
- let heroRank=strength(h.hero.concat(h.board))
- for(let r of h.rows){
- let v=strength(r.pair.concat(h.board))
- r.win=heroRank>v?1:heroRank===v?.5:0
- r.tier=stateOf(r.pair,h.board)%6
+function rangeEdit(k){
+ let h=matchData.card,group=matchCalc.rows.filter(r=>r.kinds.at(-1)===k).map(r=>r.pair.join(''))
+ let off=new Set(h.excluded),remove=group.some(x=>!off.has(x))
+ for(let x of group)if(remove)off.add(x);else off.delete(x)
+ h.excluded=[...off];saveMatch();drawGuess()
+}
+function drawGuess(){
+ let h=matchData.card,off=new Set(h.excluded),live=matchCalc.rows.filter(r=>!off.has(r.pair.join('')))
+ let html=categories.map((name,k)=>{
+ let group=matchCalc.rows.filter(r=>r.kinds.at(-1)===k),n=live.filter(r=>r.kinds.at(-1)===k).length
+ return group.length?'<button class="'+(n?'active':'')+'" onclick="rangeEdit('+k+')">'+name+' · '+n+'/'+group.length+'</button>':''
+ }).join('')
+ $('guessGroups').innerHTML=html
+ $('guessSummary').textContent=live.length+' of '+matchCalc.rows.length+' legal combos · '+(live.length?(matchCalc.states?pct(live.reduce((s,r)=>s+r.win,0)/live.length)+' estimated equity':'Calculating equity…'):'Keep at least one group.')
+ $('liveActions').hidden=!live.length||!matchCalc.states
+ $('guessList').textContent=[...new Set(live.map(r=>r.key))].join(' · ')
+}
+function prepareMatch(){
+ let m=matchData,h=m.card
+ if(matchCalc?.states&&matchCalc.source===h){drawGuess();return}
+ let c=matchCalc={...h,source:h}
+ buildWeights(c);drawGuess()
+ prepareEV(c,()=>{
+ if(!blindMode||matchCalc!==c||!$('guessGroups'))return
+ drawGuess()
+ })
+}
+function playMatch(x,fold=false){
+ let m=matchData,h=m.card,c=matchCalc
+ if(m.review||m.pause||m.done||!c?.states)return
+ if(x>h.bet&&x<h.stack&&m.pending!==x){m.pending=x;saveMatch();openMatch();return}
+ let actions=matchValues(c),chosen=actions.find(a=>a.x===x&&a.fold===fold)
+ if(!chosen)return
+ let best=actions.reduce((a,b)=>a.values[m.id]>=b.values[m.id]?a:b)
+ let neutral=actions.reduce((a,b)=>a.avg>=b.avg?a:b)
+ let base=actions.find(a=>a.x===h.bet)
+ let r=c.rows.find(o=>o.pair.join()===h.villain.join())
+ let responseName='',paid=x,profit=null,up=false,invested=300-h.stack
+ if(x<0){responseName='You folded';profit=-invested}
+ else if(x===h.bet)responseName=x?'You called':'Checked through'
+ else{
+ let [keep,rr]=fixedProfiles(()=>actionEV(m.id,r.tier,h.bet,x,h.pot,h.stack,h.st)),u=Math.random()
+ if(u>=keep){responseName='They folded';profit=h.pot+h.bet-invested}
+ else if(u<rr){
+ paid=raised(h.bet,x,h.stack);up=true
+ responseName='They raised to $'+paid+(fold?' · you folded':' · you called')
+ if(fold)profit=-x-invested
+ }else responseName='They called'
  }
- aggregateEV(h)
+ let off=new Set(h.excluded),live=c.rows.filter(o=>!off.has(o.pair.join('')))
+ let weight=c.rows.reduce((s,o)=>s+o.weights[m.id],0)
+ let ev=chosen.values[m.id]
+ let a={st:h.st,read:m.read,confidence:m.confidence,board:h.board.slice(),pot:h.pot,bet:h.bet,label:chosen.label,responseName,attacked:x>h.bet,ev,delta:ev-base.values[m.id],gain:ev-neutral.values[m.id],lost:best.values[m.id]-ev,best:best.label,base:neutral.label,count:live.length,guess:live.reduce((s,o)=>s+o.win,0)/live.length,coverage:live.reduce((s,o)=>s+o.weights[m.id],0)/weight,equity:c.rows.reduce((s,o)=>s+o.win*o.weights[m.id],0)/weight}
+ h.moves.push(a);m.pending=null;matchCalc=null
+ if(profit===null){
+ h.responses[h.st]={b:h.bet,x,p:h.pot,s:h.stack,up}
+ h.stack-=paid;h.pot+=2*paid
+ if(h.st<3&&h.stack>0){m.pause=true;saveMatch();openMatch();$('handFeedback').scrollIntoView({block:'nearest'});return}
+ while(h.board.length<5)dealLive(h)
+ let diff=Math.sign(strength(h.hero.concat(h.board))-strength(h.villain.concat(h.board)))
+ profit=(1+diff)/2*h.pot-(300-h.stack)
+ a.showdown=true
+ }
+ let totals=handTotals(h.moves)
+ m.log.push({...totals,read:m.read,confidence:m.confidence,hero:h.hero,board:h.board,sizes:h.sizes,moves:h.moves,profit,showdown:!!a.showdown,shown:a.showdown?h.villain:[],bluff:!!(a.showdown&&h.sizes[3]&&classify(h.villain,h.board)>=4)})
+ m.review=true;saveMatch();openMatch();$('handFeedback').scrollIntoView({block:'nearest'})
+}
+function handTotals(moves){
+ let sum=k=>moves.reduce((s,a)=>s+a[k],0)
+ return {ev:moves[0].ev+sum('delta')-moves[0].delta,gain:sum('gain'),lost:sum('lost')}
+}
+
+function matchValues(h){return fixedProfiles(()=>{
  let actions=[]
  for(let [label,x] of evChoices(h)){
  for(let fold of (x>h.bet&&x<h.stack?[false,true]:[false])){
- let values=profiles.map((_,i)=>netEV(h,i,x,[0,0,fold]).ev)
+ let values=profiles.map((_,i)=>netEV(h,i,x,[0,0,false,fold]).ev)
  actions.push({x,fold,label:label+(x>h.bet&&x<h.stack?(fold?' · fold to raise':' · call raise'):''),values,avg:values.reduce((a,b)=>a+b,0)/4})
  }
  }
  return actions
  })
 }
-function playMatch(x,fold=false){
- let m=matchData,h=m.card
- if(m.review||m.done)return
- if(x>h.bet&&x<h.stack&&m.pending!==x){m.pending=x;saveMatch();openMatch();return}
- let actions=matchValues(h),chosen=actions.find(a=>a.x===x&&a.fold===fold)
- if(!chosen)return
- let best=actions.reduce((a,b)=>a.values[m.id]>=b.values[m.id]?a:b)
- let neutral=actions.reduce((a,b)=>a.avg>=b.avg?a:b)
- let r=h.rows.find(o=>o.pair.join()===h.villain.join())
- let responseName='',showdown=false,paid=x,profit=0
- if(x<0)responseName='You folded'
- else if(x===h.bet){responseName='Showdown';showdown=true}
- else{
- let [keep,rr]=fixedProfiles(()=>actionEV(m.id,r.tier,h.bet,x,h.pot,h.stack,3)),u=Math.random()
- if(u>=keep){responseName='They folded';profit=h.pot+h.bet}
- else if(u<rr){
- paid=raised(h.bet,x,h.stack)
- responseName='They raised to $'+paid+(fold?' · you folded':' · you called')
- if(fold)profit=-x;else showdown=true
- }else{responseName='They called';showdown=true}
- }
- if(showdown)profit=r.win*(h.pot+2*paid)-paid
- let ev=chosen.values[m.id],gain=ev-neutral.values[m.id],lost=best.values[m.id]-ev
- m.log.push({read:m.read,confidence:m.confidence,hero:h.hero,board:h.board,sizes:h.sizes,label:chosen.label,ev,gain,lost,profit,showdown,shown:showdown?h.villain:[],responseName,attacked:x>h.bet,bluff:showdown&&h.bet>0&&r.kinds[2]>=4,best:best.label,base:neutral.label,baseEV:neutral.values[m.id],bestEV:best.values[m.id]})
- delete h.rows;delete h.states;delete h.memo
- m.review=true;saveMatch();openMatch();$('handFeedback').scrollIntoView({block:'nearest'})
-}
-function lineText(s){
- return [1,2,3].map(i=>streets[i]+' '+(s[i]?s[i]+'% pot':'check')).join(' → ')
-}
 const signedCash=n=>(n>=.005?'+':'')+money(Math.abs(n)<.005?0:n)
+
+function totalsBox(v){
+ return '<div class=blindStats>'+[['EV estimate',v.ev],['vs neutral',v.gain],['EV missed',v.lost]].map(([k,n])=>'<div><small>'+k+'</small><b>'+signedCash(n)+'</b></div>').join('')+'</div>'
+}
 function sessionReadout(log){
  let sum=k=>log.reduce((n,r)=>n+r[k],0)
- return '<div class=blindStats>'+[['Your EV',sum('ev')],['vs neutral',sum('gain')],['EV missed',sum('lost')]].map(([k,n])=>'<div><small>'+k+'</small><b>'+signedCash(n)+'</b></div>').join('')+'</div><details><summary>What these numbers mean</summary><p>Each hand starts the river with $100 in the pot. EV averages all legal opponent combos and responses for the actual profile. Earlier chips are sunk. Neutral picks the action with the highest average EV across the four presets, equally weighted. The difference shows your gain or loss against that strategy. EV missed compares your play with the best listed plan for the hidden player. Showdown results vary with luck.</p></details>'
+ return totalsBox({ev:sum('ev'),gain:sum('gain'),lost:sum('lost')})+'<details><summary>How hand EV works</summary><p>Each hand starts with $100 and $300 behind. Street EV assumes you check back or call on later streets. The hand estimate starts with your chosen flop EV, then adds only the change versus checking or calling on each later street reached. This avoids counting the same pot twice. It estimates your play along this path, not a full strategy for unseen boards.</p><p>At each decision, neutral uses the best listed action averaged equally across all four profiles. EV missed is the gap to the best listed plan for your opponent. These two comparisons sum decision gaps on streets you reached. Actual results include luck and subtract every chip invested since the flop.</p></details>'
+}
+function stepReport(a,done){
+ return '<p><b>'+streets[a.st]+' · '+a.board.join(' ')+'</b><br>$'+a.pot+' before action · '+(a.bet?'They bet $'+a.bet:'They check')+'<br>'+a.label+' → '+a.responseName+'</p><p>Your read · '+(profiles[a.read]?.[0]||'Unsure')+' ('+a.confidence+')<br>'+a.count+' combos · '+pct(a.guess)+' estimated equity<br>Weighted equity '+pct(a.equity)+' · Your range covered '+pct(a.coverage)+' of their weighted range.</p><p>Decision EV '+money(a.ev)+' · '+signedCash(a.gain)+' vs neutral · '+money(a.lost)+' missed</p>'+(done?'<p>Neutral · '+a.base+'<br>Best · '+a.best+'</p>':'')
 }
 function matchHistory(log,done){
- let attacks=log.filter(r=>r.attacked),shown=log.filter(r=>r.showdown&&r.sizes[3])
+ let moves=log.flatMap(h=>h.moves),attacks=moves.filter(a=>a.attacked),shown=log.filter(r=>r.showdown&&r.sizes[3])
  let metric=(label,n,d)=>'<p class=track>'+label+' <b>'+n+' / '+d+'</b></p>'
- return '<h2>Opponent notes</h2>'+[1,2,3].map(i=>metric(streets[i]+' bets',log.filter(r=>r.sizes[i]).length,log.length)).join('')+metric('Folds vs your bets or raises',attacks.filter(r=>r.responseName==='They folded').length,attacks.length)+metric('Raises vs your aggression',attacks.filter(r=>r.responseName.startsWith('They raised')).length,attacks.length)+metric('High-card bets seen at showdown',shown.filter(r=>r.bluff).length,shown.length)+'<p>Completed hands only. Shown hands are a selective sample. A few checks or bluffs can be misleading.</p><h2>Hand history</h2>'+(!log.length?'<p>Your first hand will appear here.</p>':'')+log.map((r,i)=>'<details><summary>#'+(i+1)+' · '+r.label+' · '+signedCash(r.gain)+' vs neutral</summary><p>'+r.hero.join(' ')+' on '+r.board.join(' ')+'</p><p>'+lineText(r.sizes)+'</p><p>'+r.responseName+' '+r.shown.join(' ')+' · Result '+signedCash(r.profit)+'</p><p>Your read · '+(profiles[r.read]?.[0]||'Unsure')+' · '+r.confidence+' confidence</p><p>Your EV '+money(r.ev)+' · Missed '+money(r.lost)+'</p>'+(done?'<p>Neutral · '+r.base+' ('+money(r.baseEV)+')<br>Best · '+r.best+' ('+money(r.bestEV)+')</p>':'')+'</details>').reverse().join('')
+ return '<h2>Opponent notes</h2>'+[1,2,3].map(i=>metric(streets[i]+' bets',moves.filter(a=>a.st===i&&a.bet).length,moves.filter(a=>a.st===i).length)).join('')+metric('Folds vs aggression',attacks.filter(a=>a.responseName==='They folded').length,attacks.length)+metric('Raises vs aggression',attacks.filter(a=>a.responseName.startsWith('They raised')).length,attacks.length)+metric('High-card river bets shown',shown.filter(r=>r.bluff).length,shown.length)+'<p>Completed hands only. Showdowns are a selective sample.</p><h2>Hand history</h2>'+log.map((r,i)=>'<details><summary>#'+(i+1)+' · '+r.hero.join(' ')+' · '+signedCash(r.gain)+' vs neutral</summary>'+r.moves.map(a=>stepReport(a,done)).join('<hr>')+'<p>Final board · '+r.board.join(' ')+'<br>'+(r.showdown?'They held '+r.shown.join(' ')+' · ':'')+'Result '+signedCash(r.profit)+'</p>'+totalsBox(r)+'</details>').reverse().join('')
+}
+function liveHand(m,n){
+ let h=m.card,latest=h.moves.at(-1),review=m.review||m.pause,r=m.log.at(-1)
+ let html='<div class=cap>Hand '+n+' / 12 · '+streets[h.st]+'</div><h2>'+(review?(m.pause?'Street review':'Hand complete'):h.bet?'They bet $'+h.bet+' into $'+h.pot:'They check to you')+'</h2><div class=felt><small>You · Button</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2>'+(review?'':'<p>$'+(h.pot+h.bet)+' in pot · $'+h.stack+' behind</p>')+'</div>'
+ if(review){
+ html+='<div id=handFeedback>'+stepReport(latest,false)+'<h2>'+(m.pause?'Hand so far':'Whole hand')+'</h2>'+totalsBox(handTotals(h.moves))+(m.pause?'<p>Next pot $'+h.pot+' · $'+h.stack+' behind</p>':'<p>'+(r.showdown?'They held '+r.shown.join(' ')+' · ':'')+'Actual result '+signedCash(r.profit)+'</p>')+'<button class=primary id=nextBlind>'+(m.pause?'Deal the '+streets[h.st+1].toLowerCase():n===12?'Reveal opponent and review':'Next hand →')+'</button></div>'
+ }else{
+ html+='<label for=readGuess>Your current read</label><select id=readGuess onchange="matchData.read=+this.value;saveMatch()">'+['Unsure',...profiles.map(p=>p[0])].map((n,i)=>'<option value="'+(i-1)+'" '+(m.read===i-1?'selected':'')+'>'+n+'</option>').join('')+'</select><label for=certainty>Confidence</label><select id=certainty onchange="matchData.confidence=this.value;saveMatch()">'+['Low','Medium','High'].map(v=>'<option '+(v===m.confidence?'selected':'')+'>'+v+'</option>').join('')+'</select><h2>Estimate their range</h2><p>Tap groups to remove or restore combos. Your exclusions carry over as the board changes. The estimate treats retained combos equally.</p><div class=row id=guessGroups></div><p id=guessSummary></p><details><summary>Inspect remaining hands</summary><p id=guessList></p><p>Groups prioritize two pair or better, then top pair and overpairs, then draws, then weaker pairs.</p></details><button onclick="matchData.card.excluded=matchData.card.carry.slice();saveMatch();drawGuess()">Undo this street</button> <button onclick="matchData.card.excluded=[];saveMatch();drawGuess()">Restore all</button><div id=liveActions><h2>Your action</h2>'
+ if(m.pending!==null)html+='<p>You chose $'+m.pending+' total. If they raise to $'+raised(h.bet,m.pending,h.stack)+', what will you do?</p><div class=row><button onclick="playMatch('+m.pending+',false)">Call a raise</button><button onclick="playMatch('+m.pending+',true)">Fold to a raise</button><button onclick="matchData.pending=null;saveMatch();openMatch()">Change size</button></div>'
+ else html+='<div class=row>'+evChoices(h).map(([name,x])=>'<button onclick="playMatch('+x+')">'+name+'</button>').join('')+'</div><p>Actions submit immediately unless a raise is possible. Then choose how you’ll respond.</p>'
+ html+='</div>'
+ }
+ if(h.moves.length>(review?1:0))html+='<h2>Earlier this hand</h2>'+h.moves.slice(0,review?-1:undefined).map(a=>'<details><summary>'+streets[a.st]+' · '+a.label+' · '+a.responseName+'</summary>'+stepReport(a,false)+'</details>').join('')
+ return html
 }
 function openMatch(){
  if(!matchData)return startMatch()
@@ -1041,23 +1099,15 @@ function openMatch(){
  for(let id of ['explore','drills','predict','readBtn','profileBtn','evBtn','blindBtn'])$(id).className=id==='blindBtn'?'active':''
  let m=matchData,h=m.card,log=m.log,r=log.at(-1),n=log.length+(m.review?0:1),last=n===matchLength
  $('score').textContent=log.length+' / '+matchLength+' hands'
- $('intro').textContent='One hidden opponent for 12 river hands. Observe their bets, update your read and choose how to play. Each session uses one of the four original profiles. Your custom edits stay separate.'
+ $('intro').textContent='Play 12 hands against one hidden preset. The cutoff opened and you called on the button. Start each flop with a $100 pot and $300 behind. Update your read as you play.'
  let html='<div class=cap>Hand '+n+' of 12 · Button vs cutoff</div>'
  if(m.done){
- let miss=log.reduce((a,b)=>b.lost>a.lost?b:a),correct=log.filter(v=>v.read===m.id).length
- html='<div class=cap>Session review</div><h2>Your opponent was '+profiles[m.id][0].toLowerCase()+'</h2><p>'+profiles[m.id][1]+'</p><p>This profile bets top pair '+profiles[m.id][3][1]+'% of the time and bluffs unpaired missed draws '+profiles[m.id][3][5]+'% of the time. '+['Look for spots to fold marginal bluff catchers against big bets.','Compare thin value bets with checking when weaker pairs can call.','Check your pot odds before folding a bluff catcher against frequent bets.','Compare betting for value after a check with folding to rare strong bets.'][m.id]+'</p><p>Final read · '+(profiles[r.read]?.[0]||'Unsure')+' · '+(r.read===m.id?'Correct':'Different from the profile')+'. You identified the player on '+correct+' of 12 decisions.</p>'+sessionReadout(log)+'<h2>Review your play</h2><p>Average EV missed per hand was '+money(log.slice(0,6).reduce((s,v)=>s+v.lost,0)/6)+' in the first six hands and '+money(log.slice(6).reduce((s,v)=>s+v.lost,0)/6)+' in the last six. The deals differ, so this is a rough comparison.</p>'+(miss.lost>.005?'<p>Biggest opportunity · Hand '+(log.indexOf(miss)+1)+'. '+miss.best+' would have earned '+money(miss.lost)+' more in expectation than '+miss.label+'.</p>':'<p>You chose a highest-EV plan on every hand.</p>')+'<p>Open any hand in the history to compare your action with the neutral and best lines.</p><button class=primary onclick="startMatch()">New hidden opponent</button>'
- }else{
- html+='<h2>'+(h.bet?'They bet $'+h.bet+' into $100':'They check a $100 pot')+'</h2><p>They opened, you called. Earlier bets were called and checks went check-check.</p><p>'+lineText(h.sizes)+'</p><div class=felt><small>Your hand</small><h2>'+h.hero.join(' ')+'</h2><small>Board</small><h2>'+h.board.join(' ')+'</h2><p>$300 effective at the start of the river</p></div>'
- if(m.review){
- html+='<div id=handFeedback><h2>'+r.label+'</h2><p>'+r.responseName+(r.showdown?' · They held '+r.shown.join(' '):'')+'</p><p>Actual result <b>'+signedCash(r.profit)+'</b> · Expected profit <b>'+signedCash(r.ev)+'</b></p><p>'+signedCash(r.gain)+' vs neutral · '+money(r.lost)+' EV missed</p><p>'+(r.lost<.005?'You chose a best listed plan.':r.gain>0?'You beat the neutral strategy. Another line earned more.':'Review how often this opponent calls or bluffs before your next decision.')+'</p><button class=primary id=nextBlind>'+(last?'Reveal opponent and review':'Next hand →')+'</button></div>'
- }else{
- html+='<label for=readGuess>Your current read</label><select id=readGuess onchange="matchData.read=+this.value;saveMatch()">'+['Unsure',...profiles.map(p=>p[0])].map((n,i)=>'<option value="'+(i-1)+'" '+(m.read===i-1?'selected':'')+'>'+n+'</option>').join('')+'</select><label for=certainty>Confidence</label><select id=certainty onchange="matchData.confidence=this.value;saveMatch()">'+['Low','Medium','High'].map(v=>'<option '+(v===m.confidence?'selected':'')+'>'+v+'</option>').join('')+'</select>'
- if(m.pending!==null)html+='<p>You chose $'+m.pending+' total. Plan your response if they raise to $'+raised(h.bet,m.pending,h.stack)+'.</p><div class=row><button onclick="playMatch('+m.pending+',false)">Call a raise</button><button onclick="playMatch('+m.pending+',true)">Fold to a raise</button><button onclick="matchData.pending=null;saveMatch();openMatch()">Change size</button></div>'
- else html+='<h2>Your action</h2><div class=row>'+evChoices(h).map(([n,x])=>'<button onclick="playMatch('+x+')">'+n+'</button>').join('')+'</div><p>Choose an action to submit. For smaller bets or raises, you’ll also plan how to respond to a raise.</p>'
- }
- }
+ let moves=log.flatMap(v=>v.moves),worst=moves.reduce((a,b)=>b.lost>a.lost?b:a),p=profiles[m.id]
+ html='<div class=cap>Session review</div><h2>Your opponent was '+p[0].toLowerCase()+'</h2><p>'+p[1]+'</p><p>You identified the opponent on '+moves.filter(a=>a.read===m.id).length+' of '+moves.length+' decisions. Their top-pair bet frequency was '+p[3][1]+'%, and they bluffed '+p[3][5]+'% of unpaired missed draws.</p>'+sessionReadout(log)+'<p>Average EV missed per hand · first six '+money(log.slice(0,6).reduce((s,h)=>s+h.lost,0)/6)+', last six '+money(log.slice(6).reduce((s,h)=>s+h.lost,0)/6)+'. Different cards make this a rough comparison.</p>'+(worst.lost>.005?'<h2>Biggest opportunity</h2><p>Hand '+(log.findIndex(h=>h.moves.includes(worst))+1)+' · '+streets[worst.st]+'</p>'+stepReport(worst,true):'<p>All decisions were within a cent of the best listed play.</p>')+'<button class=primary onclick="startMatch()">New hidden opponent</button>'
+ }else html=liveHand(m,n)
  $('reading').innerHTML='<div class="grid evGrid"><article>'+html+'</article><article>'+(!m.done?'<h2>Session EV</h2>'+sessionReadout(log):'')+matchHistory(log,m.done)+'</article></div><p>'+(storeOk?'Progress saved in this browser.':'Progress available in this session only.')+'</p>'
- if($('nextBlind'))$('nextBlind').onclick=()=>{if(last){m.done=true;saveMatch()}else matchDeal();openMatch();$('reading').scrollIntoView()}
+ if(!m.review&&!m.pause&&!m.done)prepareMatch()
+ if($('nextBlind'))$('nextBlind').onclick=()=>{if(m.pause){m.pause=false;h.st++;dealLive(h);observeLive(h);saveMatch()}else if(last){m.done=true;saveMatch()}else matchDeal();openMatch();$('reading').scrollIntoView()}
 }
 function leaveBlind(){blindMode=false;$('blindBtn').className=''}
 
