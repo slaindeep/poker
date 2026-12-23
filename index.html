@@ -1,0 +1,134 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>River School • Poker math</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172e2b;font:16px/1.5 system-ui}main,header{max-width:1090px;margin:auto;padding:20px}header,.row,nav,.stats{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #dadcd4;font-weight:700;font-size:21px}small,label,.cap{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}h1{font: bold 38px Georgia;margin:14px 0}h2{font: bold 25px Georgia;margin:0 0 14px}nav{justify-content:start;flex-wrap:wrap;margin:12px 0 24px}button,input{font:inherit;border:1px solid #cbd3ca;background:white;border-radius:10px;padding:11px;font-weight:600;color:inherit;min-width:0}button{cursor:pointer;font-size:14px}button:hover{border-color:#14765b}button.active,.primary{background:#123f36;color:white}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;align-items:start}article,.felt{padding:26px;border-radius:19px;background:white;border:1px solid #dde1da}.felt{background:radial-gradient(ellipse at center,#176852,#0c3a33);color:white;text-align:center}.felt small{color:#c4e2d4}.cards{display:flex;justify-content:center;gap:7px;margin:10px 0 20px}.card{background:#fffef8;color:#152b32;width:clamp(42px,7vw,73px);aspect-ratio:.74;border-radius:7px;display:grid;place-content:center;font:bold clamp(21px,4vw,32px)/1.12 Georgia;box-shadow:0 4px 5px #0003}.red{color:#c33b41}.empty{background:#ffffff08;border:1px dashed #ffffff66;box-shadow:none}.stats{border-top:1px solid #ffffff38;padding-top:18px}.stats div{flex:1}.stats b{display:block;font-size:22px;color:#ffda8b}p{margin:12px 0}details{margin:18px 0;color:#35574f}summary{cursor:pointer;font-weight:650}label{display:block;margin:14px 0 5px}input,.primary,.row button{width:100%}.primary{padding:14px;margin-top:18px;background:#11664e}.note{padding:8px 4px;color:#445b55}.cap{color:#427465}#result{border-top:1px solid #ddd;margin-top:20px;padding-top:18px}.good{color:#087252}.bad{color:#a43822}button:disabled{cursor:default}footer{font-size:13px;color:#566861;margin-top:20px} @media(max-width:760px){.grid{grid-template-columns:1fr}main,header{padding:12px}.felt,article{padding:17px}nav{gap:5px}nav button{padding:8px}h1{font-size:31px}small{font-size:10px}.card{width:49px}}
+
+#lesson input{width:100%;accent-color:#ffc56c;padding:0}.meter{background:#ffffff29;border-radius:6px;overflow:hidden;margin:18px 0}.meter div{background:#ffd082;height:14px}#demo{font:bold 32px Georgia;margin:16px 0;color:#ffda8b}#lesson .felt{text-align:left}#lesson article{line-height:1.65}#tabs{gap:6px}#tabs button{font-size:13px;padding:9px}#lesson .grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}#lesson .cap{margin-top:15px}button:focus-visible{outline:3px solid orange}
+</style>
+<header><span>♠ River School</span><small id=score></small></header>
+<main><nav id=tabs></nav><section id=lesson></section><section id=practice hidden><div class=row><span class=cap id=stage></span><button onclick="learn(mode)">Review lesson</button></div><h1 id=heading></h1>
+<div class=grid><section><div class=felt id=table></div><div class=note id=promptText></div></section>
+<article><h2>Your calculation</h2><form id=quiz></form><div id=result hidden></div></article></div>
+</section><footer>Heads-up no-limit Hold’em · No rake · All calls close the action. Percentages within 1 point count. Use unrounded values for decisions.</footer></main>
+<script>
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)],pct=x=>+(100*x).toFixed(2)+'%',money=x=> (x<0?'−':'')+'$'+Math.abs(x).toFixed(2),names=['Pot odds','Draws','River combos','Tournament','GTO basics','Mixed']
+let mode=6,total=0,right=0,fields,actions,answer,why,choice,prev=''
+function deal(){
+let m=mode===5?pick([0,1,2,3,4]):mode,p=pick([40,60,80,120,160,200,240,320,400]),b=p*pick([.2,.25,.4,.5,.6,.75,1,1.25,1.5]),f=p+2*b,t=b/f,e=pick([.16,.21,.24,.28,.32,.37,.43]),s=pick(['♠♥♦♣','♦♣♠♥','♣♦♥♠','♥♠♣♦']),hand='',board='',street='',desc='',hint='',stats=['Starting pot','$'+p,'Their bet','$'+b,'To call','$'+b],title='',extra=''
+fields=[];actions=['Fold','Call'];choice='';why=''
+const add=(l,x,tol=0)=>fields.push([l,x,tol]),percent=(l,x)=>add(l+' (%)',100*x,1)
+if(m>=6){
+let a=pick([5,10,15,20,25,30,35,40,50,60,75]),x=p*a/100
+street='Mental math';actions=[];choice=answer='Done';e=2;t=0
+stats=['Pot','$'+p,m===6?'Share':'Your part',m===6?a+'%':'$'+x,'Find',m===6?'Dollars':'Percent']
+title=m===6?'What is '+a+'% of $'+p+'?':'What percentage is $'+x+' of $'+p+'?'
+desc=m===6?'Find the dollar value of your share. Try doing it in your head.':'Turn your share of the pot into a percentage.'
+add(m===6?'Amount ($)':'Share (%)',m===6?x:a)
+hint=m===6?'Divide by 10 for a 10% chunk. Half of that is 5%.':'Divide your part by the whole, then multiply by 100.'
+why='<p>10% of $'+p+' is $'+p/10+'. So 5% is $'+p/20+'.</p><p>'+a+'% contains '+a/5+' of those 5% chunks. That gives '+a/5+' × $'+p/20+' = $'+x+'.</p><p>Reverse it with '+x+' ÷ '+p+' × 100 = '+a+'%.</p>'
+}
+if(m===0){
+street='Preflop · Facing an all-in';title='What price are you getting?'
+let [h,range,q]=pick([['QQ','QQ+, AK',40],['AK','QQ+, AK',42],['QQ','99+, AQs+, AKo',58],['AK','99+, AQs+, AKo',51]])
+hand=h==='AK'?'A0K0':'Q0Q1';e=q/100
+desc='The worksheet estimates <b>'+q+'% equity</b> against '+range+'. Equity is your average share of the final pot. The starting pot excludes their bet.'
+add('Final pot if you call ($)',f);hint='Add their bet and your call to the starting pot. Divide your call by that total. Call when your share covers the price.'
+}
+if(m===1){
+let flop=Math.random()<.5,[h,r,d,n,outs]=pick([['A0J0','902042K1','flush',9,'13 cards of your suit minus 4 visible'],['8071','926342Q1','straight',8,'four tens and four fives'],['J0T1','827342K1','straight',4,'only the four nines'],['8070','906042Q1','straight or flush',15,'9 flush cards plus 8 straight cards minus the two overlaps (ten and five of your suit)']])
+
+hand=h;board=r.slice(0,flop?6:8);street=(flop?'Flop':'Turn')+' · Facing an all-in';title='Is the draw worth a call?'
+desc='Count cards that complete your <b>'+d+'</b>. Assume every hit wins and every miss loses. Ignore other ways to win and any redraws.'
+e=flop?1-(47-n)*(46-n)/(47*46):n/46
+add('Clean outs',n);percent('Your equity',e)
+hint='An out is one unseen winning card. On the turn divide outs by 46. On the flop subtract the chance of missing twice from 100%. For a quick estimate multiply outs by 2 or 4 respectively.'
+why='<p><b>'+n+' outs</b> from '+outs+'.</p><p>'+(flop?'47 cards are unseen. Miss twice with probability '+(47-n)+'/47 × '+(46-n)+'/46. Subtract that from 1':'One card remains. Divide '+n+' by 46 unseen cards')+' to get '+pct(e)+'. The shortcut gives '+n*(flop?4:2)+'%.</p>'
+}
+if(m===2){
+street='River · Bluff catcher';title='How often are they bluffing?'
+let kicker=pick(['Q','J','T']),v=pick([['AA','KK','88'],['AA','88','55','33'],['AA','KK','88','55','33','22']]),suited=Math.random()<.6
+hand='K0'+kicker+'1';board='K182533022'
+let bluff=suited?4-(kicker==='T'?0:1):4*(kicker==='T'?4:3),value=v.reduce((a,x)=>a+(x==='AA'?6:x==='KK'?1:3),0)
+e=bluff/(bluff+value)
+desc='They bet <b>'+v.join(', ')+'</b> for value and <b>QJ '+(suited?'suited only':'of any suits')+'</b> as a bluff. Every available combination is equally likely. You beat only the bluffs.'
+add('Value combos',value);add('Bluff combos',bluff);percent('Your equity',e)
+hint='Remove visible cards. With n copies left, a pair has n × (n − 1) ÷ 2 combinations. For QJ multiply available counts, or count shared suits for suited hands.'
+why='<p>'+v.map(x=>x+' has '+(x==='AA'?6:x==='KK'?1:3)).join(', ')+'. That makes '+value+' value hands.</p><p>Your '+kicker+(kicker==='T'?' leaves every QJ available':' removes '+(suited?'one suited QJ':'four QJ combinations'))+'. You win against '+bluff+' of '+(value+bluff)+' hands, or '+pct(e)+'.</p>'
+}
+if(m===3){
+street='Tournament · All-in';title='Is your stack worth risking?'
+let bust=pick([0,200,500]),loss=pick([300,400,500,600]),gain=pick([200,350,450,700]),fold=bust+loss
+stats=['Bust','$'+bust,'Fold','$'+fold,'Call & win','$'+(fold+gain)]
+e=pick([.35,.45,.52,.58,.63,.72]);t=loss/(loss+gain)
+desc='These are estimated tournament payouts for each outcome. You win <b>'+pct(e)+'</b> of the time. Assume no ties. Use folding as your baseline.'
+add('Loss if you bust ($)',loss);add('Gain if you win ($)',gain)
+hint='Subtract bust value from fold value. Subtract fold value from win value. Divide loss by the sum of loss and gain.'
+why='<p>You risk $'+loss+' to improve by $'+gain+'. Break-even is '+loss+' ÷ '+(loss+gain)+' = '+pct(t)+'.</p><p>Calling changes expected payout by '+pct(e)+' × $'+gain+' − '+pct(1-e)+' × $'+loss+' = '+money(e*gain-(1-e)*loss)+'.</p>'
+}
+if(m===4){
+street='River · Polarized betting';title='Can a bluff make money?'
+let z=b/(p+b),rate=pick([.18,.27,.34,.41,.48,.55,.62])
+stats=['Starting pot','$'+p,'Your bet','$'+b,'They fold',pct(rate)]
+actions=['Check','Bluff'];answer=rate>z?'Bluff':'Check'
+desc='Your hand always loses at showdown. They can only call or fold. First find the balanced frequencies for a range of pure value and pure bluffs against bluff catchers. Then exploit their actual fold rate.'
+percent('Break-even fold rate',z);percent('Minimum defense frequency',1-z);percent('Balanced bluffs among bets',t)
+hint='A bluff risks the bet to win the starting pot. Defense is the complement of the break-even fold rate. Balanced bluffs make their bluff catcher indifferent using call odds.'
+why='<p>Risk $'+b+' to win $'+p+'. You need '+b+' ÷ '+(p+b)+' = '+pct(z)+' folds. Defending '+pct(1-z)+' keeps a bluff at zero EV.</p><p>They call $'+b+' for a final $'+f+', so '+pct(t)+' of your bets should be bluffs to make calling break even.</p><p>At '+pct(rate)+' folds, bluff EV is '+pct(rate)+' × $'+p+' − '+pct(1-rate)+' × $'+b+' = '+money(rate*p-(1-rate)*b)+'. Checking earns $0.</p>'
+e=rate;t=z
+}
+let key=[m,p,b,hand,board,e,t].join()
+if(Math.abs(e-t)<.005||key===prev)return deal()
+prev=key
+if(m<4){
+percent('Equity needed to call',t);if(m===2){add('Call EV ($, use a minus for losses)',e*f-b,.51);hint+=' Equity is bluffs divided by total combos. Multiply equity by the final pot and subtract the call. Round EV to the nearest dollar.'}answer=e>t?'Call':'Fold'
+if(m!==3)why+='<p>Final pot = $'+p+' + $'+b+' + $'+b+' = $'+f+'. Your call costs '+b+' ÷ '+f+' = <b>'+pct(t)+'</b> of that pot.</p><p>Your '+pct(e)+' share is worth '+money(e*f)+'. Subtract the $'+b+' call for an expected gain of <b>'+money(e*f-b)+'</b> versus folding.</p>'
+}
+function cards(str,count){return '<div class=cards>'+Array.from({length:count},(_,i)=>{let a=str[i*2],u=s[str[i*2+1]];return a?'<div class="card '+('♥♦'.includes(u)?'red':'')+'">'+(a==='T'?'10':a)+'<br>'+u+'</div>':'<div class="card empty"></div>'}).join('')+'</div>'}
+renderTabs()
+$('score').textContent=right+' / '+total+' correct'
+$('stage').textContent=(count+1)+' / 5 · '+street;$('heading').textContent=title
+$('table').innerHTML=(hand?'<small>Board</small>'+cards(board,5)+'<small>Your hand</small>'+cards(hand,2):'<h2>'+street+'</h2>')+'<div class=stats>'+[0,2,4].map(i=>'<div><small>'+stats[i]+'</small><b>'+stats[i+1]+'</b></div>').join('')+'</div>'
+$('promptText').innerHTML='<p>'+desc+'</p>'
+$('quiz').innerHTML=fields.map(([l],i)=>'<label for=i'+i+'>'+l+'</label><input required type=number step=any inputmode=text id=i'+i+' placeholder="0">').join('')+'<label>Decision</label><div class=row>'+actions.map(a=>'<button type=button aria-pressed=false onclick="choose(this)">'+a+'</button>').join('')+'</div><div id=warn role=alert></div><details><summary>Show a hint</summary>'+hint+(m===1||m===2?' Required equity = call ÷ (starting pot + bet + call).':'')+'</details><button class=primary>Check answer</button>'
+if(!actions.length)$('quiz').querySelector('label:not([for])').remove();$('result').hidden=true
+}
+function choose(el){choice=el.textContent;for(let x of el.parentNode.children){x.classList.toggle('active',x===el);x.setAttribute('aria-pressed',x===el)}$('warn').textContent=''}
+$('quiz').onsubmit=ev=>{
+ev.preventDefault();if(!choice){$('warn').textContent='Choose an action first.';return}
+let ok=choice===answer,rows=fields.map(([l,x,d],i)=>{let pass=Math.abs(+$('i'+i).value-x)<=d+1e-9;ok=ok&&pass;return '<div class="'+(pass?'good':'bad')+'">'+(pass?'✓ ':'✗ ')+l+' · '+(+x.toFixed(2))+'</div>'}).join('')
+count++;total++;if(ok){right++;points++}if(count===5){best[mode]=Math.max(best[mode]??0,points);try{localStorage.riverBest=JSON.stringify(best)}catch{}renderTabs()}
+$('score').textContent=right+' / '+total+' correct'
+$('quiz').querySelectorAll('button,input').forEach(x=>x.disabled=true)
+let r=$('result');r.hidden=false;r.innerHTML='<h2>'+(!actions.length?(ok?'Correct':'Try this breakdown'):(ok?'Correct':choice===answer?'Right move, check the math':'Best move')+' · '+answer)+'</h2>'+rows+why+(count===5?'<h2>Set complete · '+points+'/5</h2><button class=primary onclick="learn(order[(order.indexOf(mode)+1)%order.length])">Continue to '+names[order[(order.indexOf(mode)+1)%order.length]]+' →</button><button onclick="learn(mode)">Review lesson</button>':'<button class=primary onclick="deal();window.scrollTo(0,0)">Next exercise →</button>');r.scrollIntoView({block:'nearest'})
+}
+
+names.push('Mental math','Percentages')
+const order=[6,7,0,1,3,2,4,5]
+let count=0,points=0,best={}
+try{best=JSON.parse(localStorage.riverBest||'{}')}catch{}
+function renderTabs(){
+$('tabs').innerHTML=order.map((n,i)=>'<button class="'+(mode===n?'active':'')+'" onclick="learn('+n+')">'+(i+1)+' '+names[n]+(best[n]!=null?' · '+best[n]+'/5':'')+'</button>').join('')
+}
+function learn(n){
+mode=n;count=points=0;renderTabs()
+$('practice').hidden=true;$('lesson').hidden=false
+$('score').textContent=Object.keys(best).length+' / 8 sets played'
+let [title,why,ask,label,min,max,step,start,calc]=({
+6:['Build a percentage from small pieces','Percent means “out of 100.” Ten equal pieces make a whole, so each piece is 10%. Divide a $200 pot by ten and each piece is $20. Halve one piece for 5%.','Can you make 35% using three full pieces and a half?','Share of a $200 pot',5,100,5,20,x=>[x+'% = $'+2*x,x/5+' × $10 = $'+2*x+'. Each $10 block represents 5% of $200.',x]],
+7:['Turn dollars into percentages','A fraction tells you how much of the whole you have. Dividing your share by the pot gives a fraction of one dollar per dollar. Multiplying by 100 expresses the same share per hundred.','Hold your $30 share fixed. What happens when the pot doubles from $60 to $120?','Total pot ($)',40,200,10,60,x=>[pct(30/x),'$30 ÷ $'+x+' × 100 = '+pct(30/x)+'. A larger whole makes the same $30 a smaller share.',3000/x]],
+0:['How often must you win?','Imagine paying $50 to call into a $100 starting pot after a $50 bet. The winner gets $200. One win covers four calls, so 25% equity breaks even. Equity means your average share, including split pots.','Move the bet to $100. Why does a pot-sized bet require only one win in three?','Opponent bet ($)',10,200,10,50,x=>[pct(x/(100+2*x))+' required','$100 + $'+x+' bet + $'+x+' call = $'+(100+2*x)+'. Divide your $'+x+' risk by the full payout.',100*x/(100+2*x)]],
+1:['Count the ways to improve','You see two hole cards and four board cards on the turn. That leaves 46 possible rivers. Each winning card is an out. On the flop, count the chance of missing both cards and subtract it from 100% so you never count two hits twice.','Try nine outs for a flush. Compare two chances with simply doubling one chance.','Clean outs',1,15,1,9,x=>[pct(x/46)+' on turn','Flop through river gives '+pct(1-(47-x)*(46-x)/2162)+'. Miss twice with '+(47-x)+'/47 × '+(46-x)+'/46. This assumes fixed, clean outs.',100*x/46]],
+3:['Price the risk of busting','Folding preserves an estimated $600 payout. Busting pays $0. A win only adds the amount above $600. To break even, your wins must cover what your losses cost.','Set the win payout to $1,200. What makes this a 50% decision?','Payout after winning ($)',800,2000,100,1000,x=>[pct(600/x)+' required','Risk $600 to gain $'+(x-600)+'. Divide $600 by the sum of risk and gain, $'+x+'.',60000/x]],
+2:['Count hands, then price a call','A combo is one specific pair of cards. Four aces make 4 × 3 ÷ 2 = 6 pairs because order does not matter. A visible ace leaves only 3 pairs. For QJ suited, each shared suit makes one combo.','You beat all bluffs and lose to six value combos. Can you call $50 for a $200 final pot? EV means the average profit per call.','Bluff combos',0,8,1,3,x=>[pct(x/(6+x))+' equity',x+' bluffs out of '+(6+x)+' hands. Your share of $200 minus $50 gives '+money(200*x/(6+x)-50)+' EV. Positive favors calling.',100*x/(6+x)]],
+4:['Make both choices equally good','In this simplified game theory optimal (GTO) model a bluff wins the existing pot or loses the bet. If the defender folds exactly often enough to make bluffing break even, the bettor can check or bluff for the same return.','Switch to a pot-sized bet. Compare the folds you need with the bluff share that makes a call break even.','Bet into $100 ($)',10,200,10,50,x=>[pct(x/(100+x))+' folds','Risk $'+x+' to win $100. Minimum defense is the remaining '+pct(100/(100+x))+'. The caller includes their own call in the payout, so balanced bluffs are '+pct(x/(100+2*x))+' of bets.',100*x/(100+x)]],
+5:['Put it together','First identify your risk and the full payout. Then estimate your equity. Calling buys a share of that payout, so subtract the price to find expected value. In a bluffing spot, count folds instead of wins.','You face $50 into $100. Find the equity where calling and folding are worth the same. This set mixes the five poker topics.','Your equity (%)',0,100,5,40,x=>[money(2*x-50)+' EV',x+'% of $200 is $'+2*x+'. Pay $50 to claim that share. Folding earns $0 from here.',x]]
+})[n]
+$('lesson').innerHTML='<div class=cap>Learning path · Lesson '+(order.indexOf(n)+1)+' of 8</div><h1>'+title+'</h1><div class=grid><article><h2>Why it works</h2>'+why+'<p><b>Try it</b> · '+ask+'</p></article><div class=felt><small>Explore the numbers</small><div id=demo></div><div class=meter><div id=bar></div></div><label for=slider>'+label+' · <span id=val></span></label><input type=range id=slider min='+min+' max='+max+' step='+step+' value='+start+'><p id=explain></p></div></div><button class=primary onclick="startSet()">Practice '+names[n].toLowerCase()+' · 5 exercises →</button>'
+$('slider').oninput=()=>{let x=+$('slider').value,[a,b,c]=calc(x);$('demo').textContent=a;$('val').textContent=x;$('bar').style.width=c+'%';$('explain').textContent=b}
+$('slider').oninput();window.scrollTo(0,0)
+}
+function startSet(){$('lesson').hidden=true;$('practice').hidden=false;deal();window.scrollTo(0,0)}
+learn(order.find(n=>best[n]==null)??6)
+</script></html>
+
+
+
